@@ -1,0 +1,2305 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>קהילת אקליפטוס • באר יעקב | ערבות הדדית ועסקים</title>
+    <!-- אייקון מותאם בגווני פסטל ללשונית ולתצוגה מקדימה -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23ddd6fe'/%3E%3Cstop offset='50%25' stop-color='%23fbcfe8'/%3E%3Cstop offset='100%25' stop-color='%23fde68a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='120' height='120' rx='32' fill='url(%23g)'/%3E%3Cpath d='M60 90 C32 72 24 55 24 43 C24 31 33 23 44 23 C51 23 57 27 60 32 C63 27 69 23 76 23 C87 23 96 31 96 43 C96 55 88 72 60 90 Z' fill='%237c3aed' opacity='0.85'/%3E%3C/svg%3E">
+    <!-- תגיות לשיתוף ממותג בוואטסאפ וברשתות חברתיות -->
+    <meta property="og:site_name" content="קהילת אקליפטוס • באר יעקב">
+    <meta property="og:title" content="קהילת אקליפטוס • באר יעקב | ערבות הדדית ועסקים">
+    <meta property="og:description" content="שכנים למען שכנים באקליפטוס: התנדבות, הליכות ערב, מסירת ציוד ובעלי מקצוע אמינים מהשכונה.">
+    <meta property="og:image" content="https://placehold.co/1200x630/ede9fe/5b21b6?text=%D7%A7%D7%94%D7%99%D7%9C%D7%AA+%D7%90%D7%A7%D7%9C%D7%99%D7%A4%D7%98%D7%95%D7%A1+%E2%80%A2+%D7%91%D7%90%D7%A8+%D7%99%D7%A2%D7%A7%D7%91">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:type" content="website">
+    <meta name="theme-color" content="#ede9fe">
+    <meta name="description" content="קהילת אקליפטוס, באר יעקב • ערבות הדדית ועסקים. לוח שכונתי מחבר.">
+    <!-- טעינת Tailwind CSS לעיצוב מודרני ורספונסיבי -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- טעינת גופן Heebo מ-Google Fonts למראה נקי וקריא בעברית -->
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+    <!-- טעינת ספריית אייקונים Lucide -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            font-family: 'Heebo', sans-serif;
+            background-color: #faf8f6;
+        }
+        /* אנימציות עדינות לכרטיסים ומודאלים */
+        .card-hover {
+            transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+        }
+        .card-hover:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 14px 28px -10px rgba(139, 92, 246, 0.14);
+        }
+        .modal-backdrop {
+            background-color: rgba(30, 27, 75, 0.48);
+            backdrop-filter: blur(5px);
+        }
+        /* עיצוב גרפי בהשראת ההזמנה של הפנינג גראז' סייל */
+        .invite-sky-bg {
+            background: linear-gradient(180deg, #8ae0ff 0%, #d5f5ff 34%, #fff8e6 35%, #fff3d6 100%);
+        }
+        .awning-stripes {
+            background: repeating-linear-gradient(
+                90deg,
+                #ef4444 0px,
+                #ef4444 26px,
+                #ffffff 26px,
+                #ffffff 52px
+            );
+        }
+        .pink-ribbon-badge {
+            background: linear-gradient(135deg, #ec4899 0%, #db2777 100%);
+            border: 3px solid #ffffff;
+            box-shadow: 0 6px 16px rgba(219, 39, 119, 0.35);
+        }
+        /* אנימציית הקפצה (Popup) כמו פרסומת קופצת */
+        @keyframes adPopupIn {
+            0% {
+                opacity: 0;
+                transform: scale(0.84) translateY(18px);
+            }
+            70% {
+                opacity: 1;
+                transform: scale(1.02) translateY(-2px);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+        .ad-popup-animate {
+            animation: adPopupIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        .yellow-brush-banner {
+            background: linear-gradient(90deg, #fde047 0%, #facc15 50%, #fde047 100%);
+            box-shadow: 0 6px 18px rgba(234, 179, 8, 0.35);
+        }
+        .mint-brush-banner {
+            background: linear-gradient(90deg, #a5f3fc 0%, #67e8f9 50%, #a5f3fc 100%);
+            box-shadow: 0 4px 14px rgba(34, 211, 238, 0.25);
+        }
+    </style>
+</head>
+<body class="text-slate-700 antialiased flex flex-col min-h-screen">
+
+    <!-- סרגל ניווט עליון -->
+    <header class="bg-white/95 backdrop-blur-md shadow-sm sticky top-0 z-40 border-b border-purple-100/80">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-2">
+            <!-- שלוש נקודות לניהול + לוגו ושם האתר -->
+            <div class="flex items-center gap-1.5 sm:gap-3 relative min-w-0">
+                <!-- כפתור שלוש נקודות מימין ללוגו -->
+                <div class="relative shrink-0">
+                    <button type="button" onclick="toggleAdminMenu(event)" class="p-1.5 sm:p-2 rounded-xl text-slate-400 hover:text-violet-700 hover:bg-violet-50 transition-colors" title="אפשרויות נוספות">
+                        <i data-lucide="more-vertical" class="w-5 h-5"></i>
+                    </button>
+                    <!-- תפריט נפתח עם כפתור ניהול מוסתר -->
+                    <div id="adminDropdownMenu" class="hidden absolute right-0 top-12 bg-white rounded-2xl shadow-xl border border-purple-100 p-1.5 z-50 min-w-[180px]">
+                        <button type="button" onclick="toggleAdminMenu(event); openAdminGate();" id="adminNavBtn" class="w-full text-right px-3.5 py-2.5 rounded-xl text-sm font-semibold text-violet-800 hover:bg-violet-50 flex items-center gap-2 transition-colors">
+                            <i data-lucide="shield-check" class="w-4 h-4 text-violet-600"></i>
+                            <span>ניהול קהילה</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- לוגו ושם האתר -->
+                <div class="flex items-center gap-2 sm:gap-3 min-w-0">
+                    <div class="bg-gradient-to-tr from-violet-300 via-pink-200 to-amber-200 text-slate-800 p-2 sm:p-2.5 rounded-xl sm:rounded-2xl shadow-sm border border-white shrink-0">
+                        <i data-lucide="heart-handshake" class="w-5 h-5 sm:w-7 sm:h-7 text-violet-700"></i>
+                    </div>
+                    <div class="min-w-0">
+                        <h1 class="text-sm sm:text-xl font-extrabold text-slate-800 leading-tight truncate">קהילת אקליפטוס</h1>
+                        <p class="text-[10px] sm:text-xs text-violet-700/80 font-medium leading-tight truncate">באר יעקב • ערבות הדדית ועסקים</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- כפתורי פעולה בראש העמוד -->
+            <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+                <button type="button" onclick="openEventModal()" class="bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-300/80 font-bold py-2 px-2.5 sm:py-2.5 sm:px-4 rounded-xl sm:rounded-2xl shadow-xs flex items-center gap-1.5 transition-all active:scale-95 text-xs sm:text-sm whitespace-nowrap">
+                    <i data-lucide="party-popper" class="w-4 h-4 text-amber-600 shrink-0"></i>
+                    <span>הפנינג ביאליק</span>
+                </button>
+                <button type="button" onclick="openAddModal()" class="bg-gradient-to-l from-violet-500 to-fuchsia-400 hover:from-violet-600 hover:to-fuchsia-500 text-white font-semibold py-2 px-3 sm:py-2.5 sm:px-5 rounded-xl sm:rounded-2xl shadow-sm shadow-violet-300/50 flex items-center gap-1.5 transition-all active:scale-95 text-xs sm:text-base whitespace-nowrap">
+                    <i data-lucide="plus-circle" class="w-4 h-4 sm:w-5 sm:h-5 shrink-0"></i>
+                    <span>פרסם בלוח</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- באנר ראשי בגווני פסטל רכים -->
+    <section class="bg-gradient-to-br from-violet-200 via-rose-100 to-amber-100 text-slate-800 py-7 sm:py-10 px-4 border-b border-rose-200/40">
+        <div class="max-w-4xl mx-auto text-center space-y-3 sm:space-y-4">
+            <div class="inline-flex items-center justify-center gap-3.5 sm:gap-5 px-2">
+                <div class="bg-gradient-to-tr from-violet-300 via-pink-200 to-amber-200 p-4 sm:p-5 rounded-3xl shadow-sm border border-white/80 shrink-0">
+                    <i data-lucide="heart-handshake" class="w-11 h-11 sm:w-14 sm:h-14 text-violet-700"></i>
+                </div>
+                <div class="text-right">
+                    <div class="text-3xl sm:text-5xl font-extrabold text-slate-800 leading-none tracking-tight">קהילת אקליפטוס</div>
+                    <div class="text-sm sm:text-xl text-violet-800/85 font-bold mt-1.5">באר יעקב • ערבות הדדית ועסקים</div>
+                </div>
+            </div>
+
+            <p class="text-slate-600 text-xs sm:text-sm max-w-xl mx-auto font-normal leading-snug px-2">
+                מחפשים פרטנר להליכת ערב בפארק? רוצים להתנדב ולסייע לשכנים? מוסרים ציוד לתינוק או מחפשים בעל מקצוע אמין מהבניין ליד? כאן תושבי אקליפטוס מתחברים.
+            </p>
+
+            <!-- שורת חיפוש מרכזית -->
+            <div class="max-w-2xl mx-auto pt-1">
+                <div class="relative flex items-center bg-white/95 backdrop-blur-sm rounded-2xl shadow-md shadow-violet-200/40 border border-white p-1">
+                    <div class="pr-3.5 pl-2 text-violet-400">
+                        <i data-lucide="search" class="w-5 h-5"></i>
+                    </div>
+                    <input 
+                        type="text" 
+                        id="searchInput" 
+                        oninput="filterListings()"
+                        placeholder="חפש הליכה, התנדבות, אינסטלטור, מסירה או רחוב..." 
+                        class="w-full py-2.5 px-2 text-slate-700 placeholder-slate-400 focus:outline-none text-sm sm:text-base bg-transparent"
+                    >
+                    <button type="button" onclick="clearSearch()" id="clearSearchBtn" class="hidden text-slate-400 hover:text-slate-600 px-3" title="נקה חיפוש">
+                        <i data-lucide="x" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- תוכן מרכזי -->
+    <main class="flex-grow max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+        
+        <!-- טאבים ראשיים להפרדה בין קהילה לעסקים -->
+        <div class="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2.5 mb-5 bg-white p-1.5 rounded-2xl shadow-sm border border-purple-100 max-w-2xl mx-auto">
+            <button type="button" onclick="selectMainType('all')" id="tab-all" class="flex-1 py-2 px-3 sm:px-4 rounded-xl text-xs sm:text-base font-bold transition-all flex items-center justify-center gap-1.5 bg-violet-100 text-violet-900 shadow-sm">
+                <i data-lucide="layout-grid" class="w-4 h-4 text-violet-600"></i>
+                <span>הכל בלוח</span>
+            </button>
+            <button type="button" onclick="selectMainType('community')" id="tab-community" class="flex-1 py-2 px-3 sm:px-4 rounded-xl text-xs sm:text-base font-bold transition-all flex items-center justify-center gap-1.5 text-slate-600 hover:bg-rose-50/70">
+                <i data-lucide="users" class="w-4 h-4 text-rose-400"></i>
+                <span>קהילה ופנאי</span>
+            </button>
+            <button type="button" onclick="selectMainType('business')" id="tab-business" class="flex-1 py-2 px-3 sm:px-4 rounded-xl text-xs sm:text-base font-bold transition-all flex items-center justify-center gap-1.5 text-slate-600 hover:bg-sky-50/70">
+                <i data-lucide="briefcase" class="w-4 h-4 text-sky-500"></i>
+                <span>עסקים ומקצוע</span>
+            </button>
+        </div>
+
+        <!-- סרגל כפתור "סנן" נפתח עם בחירה מרובה + מיון + מונה תוצאות -->
+        <div class="mb-6 relative">
+            <div class="flex flex-wrap items-center justify-between gap-2.5">
+                <!-- כפתור סנן נפתח -->
+                <div class="relative" id="filterDropdownWrapper">
+                    <button type="button" onclick="toggleFilterPanel(event)" id="filterToggleBtn" class="bg-white hover:bg-violet-50 text-slate-800 font-bold py-2 px-4 rounded-xl border border-purple-200 shadow-xs flex items-center gap-2 text-xs sm:text-sm transition-all">
+                        <i data-lucide="sliders-horizontal" class="w-4 h-4 text-violet-600"></i>
+                        <span>סנן קטגוריות</span>
+                        <span id="activeFiltersBadge" class="hidden bg-violet-600 text-white text-[11px] font-extrabold px-2 py-0.5 rounded-full">0</span>
+                        <i data-lucide="chevron-down" id="filterChevron" class="w-4 h-4 text-slate-400 transition-transform"></i>
+                    </button>
+
+                    <!-- חלונית סינון נפתחת עם סימון V -->
+                    <div id="filterDropdownPanel" class="hidden absolute right-0 top-12 w-72 sm:w-80 bg-white rounded-2xl shadow-xl border border-purple-100 p-4 z-30 space-y-3">
+                        <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+                            <span class="text-xs font-extrabold text-slate-700">סמן V על הקטגוריות הרצויות:</span>
+                            <button type="button" onclick="clearSelectedCategories()" class="text-xs font-semibold text-violet-600 hover:text-violet-800">נקה בחירה</button>
+                        </div>
+                        <div id="categoryCheckboxesContainer" class="max-h-64 overflow-y-auto space-y-1.5 pr-1">
+                            <!-- רשימת צ'קבוקסים תוזרק כאן דינמית -->
+                        </div>
+                        <div class="pt-2 border-t border-slate-100 flex justify-end">
+                            <button type="button" onclick="toggleFilterPanel(event)" class="w-full bg-violet-600 hover:bg-violet-700 text-white text-xs font-bold py-2 rounded-xl transition-colors">
+                                הצג תוצאות
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="flex items-center gap-2">
+                    <!-- מיון לפי חדש / ישן -->
+                    <div class="flex items-center gap-1.5 bg-white px-3 py-2 rounded-xl border border-purple-100 shadow-xs">
+                        <i data-lucide="arrow-up-down" class="w-3.5 h-3.5 text-violet-500"></i>
+                        <select id="sortOrderSelect" onchange="filterListings()" class="text-xs sm:text-sm font-bold text-slate-700 bg-transparent focus:outline-none cursor-pointer">
+                            <option value="newest">הכי חדש</option>
+                            <option value="oldest">הכי ישן</option>
+                        </select>
+                    </div>
+
+                    <span id="resultsCount" class="text-xs font-semibold text-violet-800 bg-violet-100/80 px-3 py-2 rounded-xl">
+                        0 פרסומים
+                    </span>
+                </div>
+            </div>
+            
+            <!-- תגיות הקטגוריות שנבחרו כרגע -->
+            <div id="selectedCategoryChips" class="flex flex-wrap gap-1.5 mt-3 empty:hidden"></div>
+        </div>
+
+        <!-- רשת הכרטיסים -->
+        <div id="listingsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- הכרטיסים יוזרקו כאן דינמית -->
+        </div>
+
+        <!-- הודעה כשאין תוצאות -->
+        <div id="emptyState" class="hidden text-center py-16 bg-white rounded-3xl border border-purple-100 shadow-sm">
+            <div class="bg-violet-50 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-4 text-violet-400">
+                <i data-lucide="search-x" class="w-10 h-10"></i>
+            </div>
+            <h3 class="text-xl font-bold text-slate-800 mb-2">לא נמצאו פרסומים התואמים לחיפוש</h3>
+            <p class="text-slate-500 max-w-md mx-auto mb-6">נסו לחפש מילה אחרת, לנקות את הסינון, או להיות הראשונים לפתוח יוזמה או כרטיס בתחום זה!</p>
+            <button type="button" onclick="resetAllFilters()" class="bg-violet-100 text-violet-800 hover:bg-violet-200 font-semibold py-2.5 px-6 rounded-xl transition-colors">
+                הצג את כל הלוח השכונתי
+            </button>
+        </div>
+
+    </main>
+
+    <!-- פוטר -->
+    <footer class="bg-violet-950 text-violet-200 py-8 px-4 mt-12">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-sm">
+            <div class="flex items-center gap-2 text-white font-bold text-base">
+                <i data-lucide="heart-handshake" class="w-5 h-5 text-rose-300"></i>
+                <span>קהילת אקליפטוס, באר יעקב - שכנים למען שכנים</span>
+            </div>
+            <p class="text-center sm:text-right text-violet-300">נבנה באהבה עבור תושבי שכונת אקליפטוס כדי להפוך שכנים לחברים.</p>
+        </div>
+    </footer>
+
+    <!-- ========================================== -->
+    <!-- מודאל לפרסום בלוח השכונתי                 -->
+    <!-- ========================================== -->
+    <div id="addModal" class="fixed inset-0 z-50 hidden modal-backdrop flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white rounded-3xl shadow-2xl max-w-lg w-full overflow-hidden my-8 border border-purple-100">
+            <div class="bg-gradient-to-r from-violet-400 via-fuchsia-300 to-rose-300 text-slate-900 px-6 py-5 flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <i data-lucide="sparkles" class="w-6 h-6 text-violet-800"></i>
+                    <h3 class="text-xl font-extrabold">פרסום חדש בלוח השכונתי</h3>
+                </div>
+                <button type="button" onclick="closeAddModal()" class="text-slate-700 hover:text-slate-950 p-1 rounded-lg transition-colors">
+                    <i data-lucide="x" class="w-6 h-6"></i>
+                </button>
+            </div>
+
+            <form id="addBusinessForm" onsubmit="handleFormSubmit(event)" class="p-6 space-y-4">
+                <div>
+                    <label class="block text-sm font-bold text-slate-700 mb-2">מה תרצו לפרסם לשכנים? *</label>
+                    <div class="grid grid-cols-2 gap-3">
+                        <label class="cursor-pointer">
+                            <input type="radio" name="postType" value="community" checked onchange="updateFormCategories()" class="peer sr-only">
+                            <div class="p-3 rounded-2xl border-2 border-slate-100 peer-checked:border-rose-300 peer-checked:bg-rose-50/70 text-center transition-all">
+                                <span class="block font-bold text-slate-800 text-sm">🤝 חיבור / התנדבות / פנאי</span>
+                                <span class="block text-xs text-slate-500 mt-0.5">ללא עלות, למען הקהילה</span>
+                            </div>
+                        </label>
+                        <label class="cursor-pointer">
+                            <input type="radio" name="postType" value="business" onchange="updateFormCategories()" class="peer sr-only">
+                            <div class="p-3 rounded-2xl border-2 border-slate-100 peer-checked:border-sky-300 peer-checked:bg-sky-50/70 text-center transition-all">
+                                <span class="block font-bold text-slate-800 text-sm">💼 בעל מקצוע / עסק</span>
+                                <span class="block text-xs text-slate-500 mt-0.5">שירותים ומוצרים בשכונה</span>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-semibold text-slate-700 mb-1">השם שלך / שם העסק *</label>
+                        <input type="text" id="inputName" required placeholder="לדוגמה: שירה לוי / מאפיית השכונה" 
+                            class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:border-violet-500 focus:ring-2 focus:ring-violet-200 outline-none transition-all">
+                    </div>
+                    <div>
+                        <label id="labelTitle" class="block text-sm font-semibold text-slate-700 mb-1">כותרת היוזמה / הבקשה *</label>
+                        <input type="text" id="inputProfession" required placeholder="לדוגמה: מחפשת שותפה להליכת ערב" 
+                            class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:border-violet-500 focus:ring-2 focus:ring-violet-200 outline-none transition-all">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-semibold text-slate-700 mb-1">תחום / קטגוריה *</label>
+                        <select id="inputCategory" required 
+                            class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:border-violet-500 focus:ring-2 focus:ring-violet-200 outline-none transition-all bg-white">
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-slate-700 mb-1">אזור / רחוב בשכונה *</label>
+                        <input type="text" id="inputAddress" required placeholder="לדוגמה: רחוב האקליפטוס / ליד הפארק" 
+                            class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:border-violet-500 focus:ring-2 focus:ring-violet-200 outline-none transition-all">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-semibold text-slate-700 mb-1">טלפון נייד (להתקשרות וואטסאפ) *</label>
+                    <input type="tel" id="inputPhone" required placeholder="050-0000000" 
+                        class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:border-violet-500 focus:ring-2 focus:ring-violet-200 outline-none transition-all text-left" dir="ltr">
+                </div>
+
+                <div>
+                    <label class="block text-sm font-semibold text-slate-700 mb-1">פרטים נוספים לשכנים *</label>
+                    <textarea id="inputDescription" rows="3" required placeholder="ספרו קצת יותר: ימים ושעות נוחים, במה תרצו להתנדב, או אילו שירותים אתם מציעים..." 
+                        class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:border-violet-500 focus:ring-2 focus:ring-violet-200 outline-none transition-all resize-none"></textarea>
+                </div>
+
+                <!-- העלאת תמונות (עד 4 תמונות) -->
+                <div class="bg-violet-50/50 p-3.5 rounded-2xl border border-violet-100 space-y-2.5">
+                    <div class="flex items-center justify-between">
+                        <label class="text-sm font-semibold text-slate-700 flex items-center gap-1.5">
+                            <i data-lucide="image-plus" class="w-4 h-4 text-violet-600"></i>
+                            <span>הוספת תמונות (אופציונלי, עד 4 תמונות)</span>
+                        </label>
+                        <span id="imageCountLabel" class="text-xs font-bold text-violet-700">0/4</span>
+                    </div>
+                    <label class="cursor-pointer flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl border border-dashed border-violet-300 bg-white hover:bg-violet-50 text-violet-700 text-xs sm:text-sm font-semibold transition-colors">
+                        <i data-lucide="upload" class="w-4 h-4"></i>
+                        <span>בחר תמונות מהמכשיר</span>
+                        <input type="file" id="inputImages" accept="image/*" multiple onchange="handleImageUpload(event)" class="hidden">
+                    </label>
+                    <div id="imagePreviewGrid" class="grid grid-cols-4 gap-2 empty:hidden pt-1"></div>
+                </div>
+
+                <div class="pt-4 flex items-center justify-end gap-3 border-t border-slate-100">
+                    <button type="button" onclick="closeAddModal()" class="px-5 py-2.5 rounded-xl text-slate-600 hover:bg-slate-100 font-medium transition-colors">
+                        ביטול
+                    </button>
+                    <button type="submit" class="bg-gradient-to-l from-violet-500 to-fuchsia-400 hover:from-violet-600 hover:to-fuchsia-500 text-white font-semibold px-6 py-2.5 rounded-xl shadow-md shadow-violet-300/40 flex items-center gap-2 transition-all">
+                        <i data-lucide="send" class="w-4 h-4"></i>
+                        <span>פרסם לשכנים</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- מודאל להזמנת שירות / יצירת קשר מהירה      -->
+    <!-- ========================================== -->
+    <div id="contactModal" class="fixed inset-0 z-50 hidden modal-backdrop flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl shadow-2xl max-w-md w-full overflow-hidden">
+            <div class="bg-slate-800 text-white px-6 py-5 flex items-center justify-between">
+                <h3 class="text-lg font-bold flex items-center gap-2">
+                    <i data-lucide="message-square-heart" class="w-5 h-5 text-rose-400"></i>
+                    <span>חיבור ויצירת קשר</span>
+                </h3>
+                <button type="button" onclick="closeContactModal()" class="text-slate-400 hover:text-white">
+                    <i data-lucide="x" class="w-6 h-6"></i>
+                </button>
+            </div>
+            
+            <div id="contactModalBody" class="p-6 space-y-5">
+                <!-- תוכן דינמי של השכן הנבחר -->
+            </div>
+        </div>
+    </div>
+
+    <!-- הודעת Toast קופצת -->
+    <div id="toastNotification" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-slate-900 text-white px-6 py-3.5 rounded-2xl shadow-xl flex items-center gap-3 transition-all duration-300 opacity-0 pointer-events-none translate-y-4">
+        <i data-lucide="check-circle-2" class="w-5 h-5 text-teal-400"></i>
+        <span id="toastMessage" class="font-medium text-sm">הפעולה בוצעה בהצלחה!</span>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- מודאל התחברות למנהל מערכת (Admin Login)    -->
+    <!-- ========================================== -->
+    <div id="adminLoginModal" class="fixed inset-0 z-50 hidden modal-backdrop flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl shadow-2xl max-w-md w-full overflow-hidden">
+            <div class="bg-slate-900 text-white px-6 py-5 flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <div class="bg-teal-500/20 p-2 rounded-lg text-teal-400">
+                        <i data-lucide="lock" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-bold">כניסת מנהל קהילה</h3>
+                        <p class="text-xs text-slate-400">גישה מורשית לניהול הלוח והמשתמשים</p>
+                    </div>
+                </div>
+                <button type="button" onclick="closeAdminLoginModal()" class="text-slate-400 hover:text-white p-1">
+                    <i data-lucide="x" class="w-6 h-6"></i>
+                </button>
+            </div>
+            <form onsubmit="handleAdminLogin(event)" class="p-6 space-y-4">
+                <div id="loginErrorMsg" class="hidden bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold px-4 py-3 rounded-xl flex items-center gap-2">
+                    <i data-lucide="alert-circle" class="w-4 h-4 shrink-0"></i>
+                    <span>שם משתמש או סיסמה שגויים. נסה שוב.</span>
+                </div>
+                <div>
+                    <label class="block text-sm font-semibold text-slate-700 mb-1">שם משתמש אדמין</label>
+                    <input type="text" id="adminUsernameInput" required placeholder="הזן שם משתמש" 
+                        class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:border-teal-500 focus:ring-2 focus:ring-teal-200 outline-none text-left" dir="ltr">
+                </div>
+                <div>
+                    <label class="block text-sm font-semibold text-slate-700 mb-1">סיסמה</label>
+                    <input type="password" id="adminPasswordInput" required placeholder="••••••••" 
+                        class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:border-teal-500 focus:ring-2 focus:ring-teal-200 outline-none text-left" dir="ltr">
+                </div>
+                <div class="bg-slate-50 p-3 rounded-xl border border-slate-100 text-xs text-slate-500 flex items-center justify-between">
+                    <span>פרטי ברירת מחדל שהוגדרו עבורך:</span>
+                    <span class="font-mono font-bold text-slate-700" dir="ltr">admin / euca2026</span>
+                </div>
+                <div class="pt-2 flex items-center justify-end gap-3">
+                    <button type="button" onclick="closeAdminLoginModal()" class="px-4 py-2.5 rounded-xl text-slate-600 hover:bg-slate-100 font-medium text-sm">
+                        ביטול
+                    </button>
+                    <button type="submit" class="bg-slate-900 hover:bg-slate-800 text-white font-semibold px-6 py-2.5 rounded-xl shadow-md flex items-center gap-2 text-sm">
+                        <i data-lucide="log-in" class="w-4 h-4 text-teal-400"></i>
+                        <span>התחבר לדאשבורד</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- דאשבורד ניהול מקצועי (Admin Dashboard)      -->
+    <!-- ========================================== -->
+    <div id="adminDashboardModal" class="fixed inset-0 z-50 hidden modal-backdrop flex items-center justify-center p-2 sm:p-6 overflow-y-auto">
+        <div class="bg-white rounded-3xl shadow-2xl max-w-6xl w-full overflow-hidden my-auto border border-purple-100 flex flex-col max-h-[92vh]">
+            
+            <!-- סרגל עליון לבן ונקי של הדאשבורד -->
+            <div class="bg-white text-slate-800 px-6 py-4 flex flex-wrap items-center justify-between gap-4 shrink-0 border-b border-slate-200">
+                <div class="flex items-center gap-3">
+                    <div class="bg-violet-100 text-violet-700 p-2.5 rounded-2xl font-bold">
+                        <i data-lucide="layout-dashboard" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <h3 class="text-lg sm:text-xl font-extrabold text-slate-900">מרכז שליטה וניהול - קהילת אקליפטוס</h3>
+                            <span class="bg-violet-100 text-violet-800 text-xs font-bold px-2.5 py-0.5 rounded-full">מחובר כאדמין</span>
+                        </div>
+                        <p class="text-xs text-slate-500">ניהול משתמשים, תגיות סטטוס ושליטה מלאה בקטגוריות האתר</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button type="button" onclick="logoutAdmin()" class="bg-rose-50 hover:bg-rose-100 text-rose-700 font-semibold px-3.5 py-2 rounded-xl text-xs sm:text-sm flex items-center gap-1.5 transition-colors border border-rose-200/70">
+                        <i data-lucide="log-out" class="w-4 h-4"></i>
+                        <span>התנתק</span>
+                    </button>
+                    <button type="button" onclick="closeAdminDashboard()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold px-3.5 py-2 rounded-xl text-xs sm:text-sm flex items-center gap-1.5 transition-colors">
+                        <i data-lucide="x" class="w-4 h-4"></i>
+                        <span>סגור חלון</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- כרטיסי סטטיסטיקה מהירה -->
+            <div class="grid grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-4 p-6 pb-2 shrink-0 bg-slate-50/50">
+                <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-sm flex items-center justify-between">
+                    <div>
+                        <p class="text-xs font-semibold text-slate-500">סה"כ חברים ופרסומים</p>
+                        <p id="statTotalUsers" class="text-2xl font-extrabold text-slate-900 mt-1">0</p>
+                    </div>
+                    <div class="bg-violet-50 p-2.5 rounded-xl text-violet-600">
+                        <i data-lucide="users" class="w-5 h-5"></i>
+                    </div>
+                </div>
+                <div class="bg-amber-50/80 p-4 rounded-2xl border border-amber-200/80 shadow-sm flex items-center justify-between">
+                    <div>
+                        <p class="text-xs font-semibold text-amber-800">נרשמו מאז החיבור האחרון</p>
+                        <div class="flex items-baseline gap-2 mt-1">
+                            <p id="statNewSinceLogin" class="text-2xl font-extrabold text-amber-700">0</p>
+                            <span id="lastLoginTimeLabel" class="text-[10px] text-amber-700/80 font-medium"></span>
+                        </div>
+                    </div>
+                    <div class="bg-white/80 p-2.5 rounded-xl text-amber-600 shadow-xs">
+                        <i data-lucide="user-plus" class="w-5 h-5"></i>
+                    </div>
+                </div>
+                <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-sm flex items-center justify-between">
+                    <div>
+                        <p class="text-xs font-semibold text-slate-500">יוזמות קהילה והתנדבות</p>
+                        <p id="statCommunityCount" class="text-2xl font-extrabold text-rose-500 mt-1">0</p>
+                    </div>
+                    <div class="bg-rose-50 p-2.5 rounded-xl text-rose-500">
+                        <i data-lucide="heart-handshake" class="w-5 h-5"></i>
+                    </div>
+                </div>
+                <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-sm flex items-center justify-between">
+                    <div>
+                        <p class="text-xs font-semibold text-slate-500">עסקים ובעלי מקצוע</p>
+                        <p id="statBusinessCount" class="text-2xl font-extrabold text-sky-600 mt-1">0</p>
+                    </div>
+                    <div class="bg-sky-50 p-2.5 rounded-xl text-sky-600">
+                        <i data-lucide="briefcase" class="w-5 h-5"></i>
+                    </div>
+                </div>
+                <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-sm flex items-center justify-between col-span-2 lg:col-span-1">
+                    <div>
+                        <p class="text-xs font-semibold text-slate-500">קטגוריות פעילות</p>
+                        <p id="statCategoriesCount" class="text-2xl font-extrabold text-purple-600 mt-1">0</p>
+                    </div>
+                    <div class="bg-purple-50 p-2.5 rounded-xl text-purple-600">
+                        <i data-lucide="tags" class="w-5 h-5"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ניווט פנימי בדאשבורד -->
+            <div class="px-6 pt-4 border-b border-slate-200 flex gap-2 shrink-0 overflow-x-auto">
+                <button type="button" onclick="switchAdminTab('users')" id="adminTabUsers" class="px-4 py-2.5 font-bold text-sm border-b-2 border-teal-600 text-teal-700 flex items-center gap-2 whitespace-nowrap">
+                    <i data-lucide="user-cog" class="w-4 h-4"></i>
+                    <span>ניהול משתמשים וכרטיסים</span>
+                </button>
+                <button type="button" onclick="switchAdminTab('event')" id="adminTabEvent" class="px-4 py-2.5 font-bold text-sm border-b-2 border-transparent text-slate-500 hover:text-slate-800 flex items-center gap-2 whitespace-nowrap">
+                    <i data-lucide="party-popper" class="w-4 h-4 text-amber-500"></i>
+                    <span>אירוע גראז' סייל ודוכנים</span>
+                    <span id="adminEventStallsBadge" class="bg-amber-100 text-amber-800 text-xs font-extrabold px-2 py-0.5 rounded-full">0</span>
+                </button>
+                <button type="button" onclick="switchAdminTab('categories')" id="adminTabCategories" class="px-4 py-2.5 font-bold text-sm border-b-2 border-transparent text-slate-500 hover:text-slate-800 flex items-center gap-2 whitespace-nowrap">
+                    <i data-lucide="folder-kanban" class="w-4 h-4"></i>
+                    <span>ניהול קטגוריות האתר</span>
+                </button>
+                <button type="button" onclick="switchAdminTab('security')" id="adminTabSecurity" class="px-4 py-2.5 font-bold text-sm border-b-2 border-transparent text-slate-500 hover:text-slate-800 flex items-center gap-2 whitespace-nowrap">
+                    <i data-lucide="key-round" class="w-4 h-4"></i>
+                    <span>הגדרות אדמין וסיסמה</span>
+                </button>
+            </div>
+
+            <!-- אזור תוכן גליל של הדאשבורד -->
+            <div class="p-6 overflow-y-auto flex-grow bg-white">
+                
+                <!-- טאב 1: ניהול משתמשים וכרטיסים -->
+                <div id="adminSectionUsers" class="space-y-4">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div class="relative flex-grow max-w-md">
+                            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute right-3.5 top-1/2 -translate-y-1/2"></i>
+                            <input type="text" id="adminUserSearch" oninput="renderAdminUsersTable()" placeholder="חיפוש משתמש לפי שם, טלפון, מקצוע או רחוב..." 
+                                class="w-full pr-10 pl-4 py-2 rounded-xl border border-slate-200 bg-white text-sm focus:border-teal-500 outline-none">
+                        </div>
+                        <button type="button" onclick="closeAdminDashboard(); openAddModal();" class="bg-teal-600 hover:bg-teal-700 text-white text-sm font-semibold px-4 py-2 rounded-xl flex items-center justify-center gap-2">
+                            <i data-lucide="user-plus" class="w-4 h-4"></i>
+                            <span>הוסף כרטיס משתמש חדש</span>
+                        </button>
+                    </div>
+
+                    <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-right border-collapse">
+                                <thead>
+                                    <tr class="bg-slate-100/80 border-b border-slate-200 text-xs font-bold text-slate-600">
+                                        <th class="py-3.5 px-4">שם המשתמש / העסק</th>
+                                        <th class="py-3.5 px-4">סוג</th>
+                                        <th class="py-3.5 px-4">תגית סטטוס</th>
+                                        <th class="py-3.5 px-4">קטגוריה</th>
+                                        <th class="py-3.5 px-4">כותרת / שירות</th>
+                                        <th class="py-3.5 px-4">טלפון</th>
+                                        <th class="py-3.5 px-4 text-center">פעולות ניהול</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="adminUsersTableBody" class="divide-y divide-slate-100 text-sm"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- טאב 2: ניהול אירוע הפנינג / גראז' סייל וייצוא לאקסל -->
+                <div id="adminSectionEvent" class="hidden space-y-6">
+                    <div class="bg-amber-50/60 p-5 rounded-2xl border border-amber-200/80 space-y-4">
+                        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-amber-200/60 pb-3">
+                            <div class="flex items-center gap-2 text-amber-900 font-extrabold text-base">
+                                <i data-lucide="calendar-clock" class="w-5 h-5 text-amber-600"></i>
+                                <h4>עריכת פרטי ההזמנה לאירוע (יום, שעה ותוכן)</h4>
+                            </div>
+                            <label class="flex items-center gap-2 text-xs font-bold text-amber-900 bg-white px-3 py-1.5 rounded-xl border border-amber-200 cursor-pointer">
+                                <input type="checkbox" id="adminEventAutoPopup" checked class="accent-amber-600 w-4 h-4">
+                                <span>הקפץ הזמנה אוטומטית בכניסה לאתר</span>
+                            </label>
+                        </div>
+                        <form onsubmit="saveEventSettings(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">כותרת האירוע</label>
+                                <input type="text" id="adminEventTitle" required class="w-full px-3.5 py-2 rounded-xl border border-amber-200 bg-white text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">יום ותאריך האירוע</label>
+                                <input type="text" id="adminEventDate" required placeholder="לדוגמה: יום שישי | מועד יפורסם בקרוב" class="w-full px-3.5 py-2 rounded-xl border border-amber-200 bg-white text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">שעות פעילות</label>
+                                <input type="text" id="adminEventTime" required placeholder="לדוגמה: 10:00 - 14:00" class="w-full px-3.5 py-2 rounded-xl border border-amber-200 bg-white text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">מיקום מדויק</label>
+                                <input type="text" id="adminEventLocation" required class="w-full px-3.5 py-2 rounded-xl border border-amber-200 bg-white text-sm">
+                            </div>
+                            <div class="sm:col-span-2 lg:col-span-3">
+                                <label class="block text-xs font-bold text-slate-700 mb-1">תיאור ופרטים בהזמנה</label>
+                                <input type="text" id="adminEventDesc" required class="w-full px-3.5 py-2 rounded-xl border border-amber-200 bg-white text-sm">
+                            </div>
+                            <div class="flex items-end">
+                                <button type="submit" class="w-full bg-amber-500 hover:bg-amber-600 text-white font-bold py-2 px-4 rounded-xl text-sm shadow-xs transition-colors flex items-center justify-center gap-1.5">
+                                    <i data-lucide="save" class="w-4 h-4"></i>
+                                    <span>עדכן הזמנה</span>
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <div class="space-y-3">
+                        <div class="flex flex-wrap items-center justify-between gap-3">
+                            <div>
+                                <h4 class="text-base font-extrabold text-slate-900">רשימת דוכנים רשומים לאירוע (מלאה כולל פרטים ותמונות)</h4>
+                                <p class="text-xs text-slate-500">פרטי הקשר והתמונות גלויים כאן עבורך בלבד לניהול האירוע</p>
+                            </div>
+                            <button type="button" onclick="exportEventStallsToExcel()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-4 py-2.5 rounded-xl text-sm shadow-sm flex items-center gap-2 transition-colors">
+                                <i data-lucide="file-spreadsheet" class="w-4 h-4"></i>
+                                <span>ייצוא רשימה לאקסל (Excel)</span>
+                            </button>
+                        </div>
+
+                        <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
+                            <div class="overflow-x-auto">
+                                <table class="w-full text-right border-collapse">
+                                    <thead>
+                                        <tr class="bg-slate-100/80 border-b border-slate-200 text-xs font-bold text-slate-600">
+                                            <th class="py-3 px-4">#</th>
+                                            <th class="py-3 px-4">שם המשפחה / המפעיל</th>
+                                            <th class="py-3 px-4">טלפון ליצירת קשר</th>
+                                            <th class="py-3 px-4">קטגוריית דוכן</th>
+                                            <th class="py-3 px-4">מהות הדוכן (מוצג לציבור)</th>
+                                            <th class="py-3 px-4">הערות / צרכים</th>
+                                            <th class="py-3 px-4">תמונות</th>
+                                            <th class="py-3 px-4 text-center">מחיקה</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="adminEventStallsTableBody" class="divide-y divide-slate-100 text-sm"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- טאב 3: ניהול קטגוריות האתר -->
+                <div id="adminSectionCategories" class="hidden space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+                            <div class="flex items-center gap-2 text-rose-600 font-extrabold text-base border-b border-slate-100 pb-3">
+                                <i data-lucide="users" class="w-5 h-5"></i>
+                                <h4>קטגוריות קהילה, התנדבות ופנאי</h4>
+                            </div>
+                            <form onsubmit="addCategory(event, 'community')" class="flex gap-2">
+                                <input type="text" id="newCommunityCatInput" required placeholder="שם קטגוריה חדשה..." 
+                                    class="flex-grow px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-slate-900 placeholder-slate-400 text-sm focus:border-rose-500 outline-none">
+                                <button type="submit" class="bg-rose-500 hover:bg-rose-600 text-white font-semibold px-4 py-2 rounded-xl text-sm shrink-0">
+                                    הוסף
+                                </button>
+                            </form>
+                            <ul id="adminCommunityCatList" class="divide-y divide-slate-100"></ul>
+                        </div>
+
+                        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+                            <div class="flex items-center gap-2 text-sky-700 font-extrabold text-base border-b border-slate-100 pb-3">
+                                <i data-lucide="briefcase" class="w-5 h-5"></i>
+                                <h4>קטגוריות עסקים ובעלי מקצוע</h4>
+                            </div>
+                            <form onsubmit="addCategory(event, 'business')" class="flex gap-2">
+                                <input type="text" id="newBusinessCatInput" required placeholder="שם קטגוריה חדשה..." 
+                                    class="flex-grow px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-slate-900 placeholder-slate-400 text-sm focus:border-sky-500 outline-none">
+                                <button type="submit" class="bg-sky-600 hover:bg-sky-700 text-white font-semibold px-4 py-2 rounded-xl text-sm shrink-0">
+                                    הוסף
+                                </button>
+                            </form>
+                            <ul id="adminBusinessCatList" class="divide-y divide-slate-100"></ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- טאב 4: הגדרות אדמין וסיסמה -->
+                <div id="adminSectionSecurity" class="hidden max-w-lg">
+                    <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+                        <h4 class="font-extrabold text-slate-900 text-base flex items-center gap-2">
+                            <i data-lucide="shield" class="w-5 h-5 text-teal-600"></i>
+                            <span>עדכון פרטי גישה למנהל המערכת</span>
+                        </h4>
+                        <p class="text-xs text-slate-500">כאן תוכל לשנות את שם המשתמש והסיסמה לכניסה לדאשבורד הניהול.</p>
+                        <form onsubmit="updateAdminCredentials(event)" class="space-y-4 pt-2">
+                            <div>
+                                <label class="block text-sm font-semibold text-slate-700 mb-1">שם משתמש חדש</label>
+                                <input type="text" id="settingsAdminUser" required class="w-full px-4 py-2 rounded-xl border border-slate-200 text-sm text-left" dir="ltr">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold text-slate-700 mb-1">סיסמה חדשה</label>
+                                <input type="text" id="settingsAdminPass" required class="w-full px-4 py-2 rounded-xl border border-slate-200 text-sm text-left" dir="ltr">
+                            </div>
+                            <button type="submit" class="bg-slate-900 hover:bg-slate-800 text-white font-semibold px-5 py-2.5 rounded-xl text-sm">
+                                שמור פרטי התחברות חדשים
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- מודאל עריכת משתמש / כרטיס מתוך הדאשבורד   -->
+    <!-- ========================================== -->
+    <div id="editUserModal" class="fixed inset-0 z-50 hidden modal-backdrop flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl shadow-2xl max-w-lg w-full overflow-hidden">
+            <div class="bg-slate-900 text-white px-6 py-4 flex items-center justify-between">
+                <h3 class="text-lg font-bold flex items-center gap-2">
+                    <i data-lucide="edit-3" class="w-5 h-5 text-teal-400"></i>
+                    <span>עריכת פרטי משתמש / כרטיס</span>
+                </h3>
+                <button type="button" onclick="closeEditUserModal()" class="text-slate-400 hover:text-white">
+                    <i data-lucide="x" class="w-6 h-6"></i>
+                </button>
+            </div>
+            <form onsubmit="saveEditedUser(event)" class="p-6 space-y-4">
+                <input type="hidden" id="editUserId">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">שם מלא / שם העסק</label>
+                        <input type="text" id="editUserName" required class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">סוג פעילות</label>
+                        <select id="editUserType" onchange="populateEditCategories()" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm bg-white">
+                            <option value="community">קהילה והתנדבות</option>
+                            <option value="business">עסק / בעל מקצוע</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">קטגוריה</label>
+                        <select id="editUserCategory" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm bg-white"></select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">תגית הדגשה (התג הצהוב)</label>
+                        <input type="text" id="editUserBadge" required placeholder="לדוגמה: כלכלה משתפת / מתנדבים יחד" class="w-full px-3.5 py-2 rounded-xl border border-amber-300 bg-amber-50/40 text-sm font-medium">
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">טלפון</label>
+                        <input type="text" id="editUserPhone" required class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm text-left" dir="ltr">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">כתובת / מיקום בשכונה</label>
+                        <input type="text" id="editUserAddress" required class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">כותרת השירות / היוזמה</label>
+                    <input type="text" id="editUserProfession" required class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">תיאור</label>
+                    <textarea id="editUserDescription" rows="3" required class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm resize-none"></textarea>
+                </div>
+                <div class="pt-3 flex justify-end gap-2 border-t border-slate-100">
+                    <button type="button" onclick="closeEditUserModal()" class="px-4 py-2 rounded-xl text-slate-600 hover:bg-slate-100 text-sm font-medium">ביטול</button>
+                    <button type="submit" class="bg-violet-600 hover:bg-violet-700 text-white font-semibold px-5 py-2 rounded-xl text-sm">שמור שינויים</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- מודאל אישור מחיקה מעוצב -->
+    <div id="confirmDeleteModal" class="fixed inset-0 z-50 hidden modal-backdrop flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl shadow-2xl max-w-sm w-full p-6 text-center space-y-4">
+            <div class="w-14 h-14 bg-rose-100 text-rose-600 rounded-full flex items-center justify-center mx-auto">
+                <i data-lucide="trash-2" class="w-7 h-7"></i>
+            </div>
+            <h4 class="text-lg font-extrabold text-slate-900" id="confirmDeleteTitle">האם למחוק פריט זה?</h4>
+            <p class="text-sm text-slate-500" id="confirmDeleteText">פעולה זו תסיר את הפריט מהאתר באופן מיידי.</p>
+            <div class="flex gap-3 pt-2">
+                <button type="button" onclick="closeConfirmDelete()" class="flex-1 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm">ביטול</button>
+                <button type="button" id="confirmDeleteActionBtn" class="flex-1 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-semibold text-sm">כן, מחק</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================================================= -->
+    <!-- מודאל פרסומת קופצת (Popup): הזמנה להפנינג / גראז' סייל + סגירה ב-X       -->
+    <!-- ========================================================================= -->
+    <div id="eventPromoModal" onclick="handleEventBackdropClick(event)" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-sm overflow-y-auto flex items-start sm:items-center justify-center p-2.5 sm:p-5">
+        <div id="eventPromoCard" class="ad-popup-animate relative w-full max-w-2xl rounded-[2rem] overflow-hidden border-4 border-white shadow-[0_25px_70px_rgba(0,0,0,0.45)] invite-sky-bg my-auto">
+
+            <!-- כפתור סגירה בולט של X -->
+            <button type="button" onclick="closeEventModal()" aria-label="סגור פרסומת אירוע" class="fixed sm:absolute top-3 left-3 sm:top-4 sm:left-4 z-50 w-11 h-11 rounded-full bg-rose-600 hover:bg-rose-700 text-white border-2 border-white shadow-[0_6px_18px_rgba(225,29,72,0.5)] flex items-center justify-center transition-transform hover:scale-105 active:scale-95 cursor-pointer" title="סגור (X)">
+                <i data-lucide="x" class="w-6 h-6 stroke-[3]"></i>
+            </button>
+
+            <!-- שרשרת דגלים צבעונית -->
+            <div class="w-full flex justify-around items-start overflow-hidden pointer-events-none select-none">
+                <span class="w-0 h-0 border-l-[13px] border-l-transparent border-r-[13px] border-r-transparent border-t-[20px] border-t-rose-500 -mt-0.5"></span>
+                <span class="w-0 h-0 border-l-[13px] border-l-transparent border-r-[13px] border-r-transparent border-t-[20px] border-t-amber-400 -mt-0.5"></span>
+                <span class="w-0 h-0 border-l-[13px] border-l-transparent border-r-[13px] border-r-transparent border-t-[20px] border-t-emerald-400 -mt-0.5"></span>
+                <span class="w-0 h-0 border-l-[13px] border-l-transparent border-r-[13px] border-r-transparent border-t-[20px] border-t-sky-400 -mt-0.5"></span>
+                <span class="w-0 h-0 border-l-[13px] border-l-transparent border-r-[13px] border-r-transparent border-t-[20px] border-t-fuchsia-500 -mt-0.5"></span>
+                <span class="w-0 h-0 border-l-[13px] border-l-transparent border-r-[13px] border-r-transparent border-t-[20px] border-t-amber-400 -mt-0.5"></span>
+                <span class="w-0 h-0 border-l-[13px] border-l-transparent border-r-[13px] border-r-transparent border-t-[20px] border-t-rose-500 -mt-0.5"></span>
+                <span class="w-0 h-0 border-l-[13px] border-l-transparent border-r-[13px] border-r-transparent border-t-[20px] border-t-emerald-400 -mt-0.5 hidden sm:block"></span>
+            </div>
+
+            <div class="px-4 sm:px-7 pt-2 pb-7 space-y-4">
+                <div class="text-center space-y-2 pt-1">
+                    <p class="text-slate-900 font-black text-base sm:text-xl tracking-tight drop-shadow-[0_2px_0_rgba(255,255,255,0.95)]">
+                        תושבי שכונת האקליפטוס,
+                    </p>
+                    <div>
+                        <span class="inline-block yellow-brush-banner text-slate-950 font-black text-lg sm:text-2xl px-6 py-1.5 rounded-full">
+                            מוזמנים לחגיגה קהילתית! ♡
+                        </span>
+                    </div>
+                </div>
+
+                <!-- דוכן מפוספס צבעוני -->
+                <div class="rounded-[1.75rem] overflow-hidden shadow-xl bg-gradient-to-b from-teal-700 via-teal-800 to-cyan-900 relative">
+                    <div class="h-7 sm:h-8 awning-stripes flex justify-around items-end px-2 shadow-md">
+                        <span class="w-3.5 h-3.5 rounded-full bg-rose-500 -mb-1.5 shadow-xs"></span>
+                        <span class="w-3.5 h-3.5 rounded-full bg-amber-200 -mb-1.5 shadow-xs"></span>
+                        <span class="w-3.5 h-3.5 rounded-full bg-rose-500 -mb-1.5 shadow-xs"></span>
+                        <span class="w-3.5 h-3.5 rounded-full bg-amber-200 -mb-1.5 shadow-xs"></span>
+                        <span class="w-3.5 h-3.5 rounded-full bg-rose-500 -mb-1.5 shadow-xs"></span>
+                        <span class="w-3.5 h-3.5 rounded-full bg-amber-200 -mb-1.5 shadow-xs"></span>
+                    </div>
+
+                    <div class="p-4 sm:p-6 text-center space-y-2.5 text-white">
+                        <h2 id="promoEventTitle" class="text-2xl sm:text-4xl font-black tracking-tight text-white drop-shadow-[0_3px_8px_rgba(0,0,0,0.35)]">
+                            הפנינג גראז' סייל 🎪
+                        </h2>
+
+                        <p id="promoEventDesc" class="text-amber-50/95 max-w-lg mx-auto text-xs sm:text-sm font-bold leading-relaxed">
+                            מכירה קהילתית של פריטים יד שנייה במצב מצוין! בואו לקנות, למכור, להחליף ולמצוא אוצרות במחירים שווים!
+                        </p>
+
+                        <div class="pt-1 max-w-xl mx-auto">
+                            <p class="text-cyan-100 text-xs sm:text-[13px] font-semibold leading-relaxed">
+                                הזדמנות נפלאה להכיר את השכנים, לבנות קהילה מחוברת, להכיר את בעלי המקצוע ובעלי העסקים בשכונה ולהתניע יחד את האתר והגיבוש השכונתי!
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- תגית עלות סמלית עד 5 ש"ח -->
+                <div class="text-center">
+                    <div class="inline-block pink-ribbon-badge text-white rounded-3xl px-6 sm:px-9 py-2 -rotate-1">
+                        <span class="block text-[11px] sm:text-xs font-extrabold">כל הפריטים בעלות סמלית של</span>
+                        <span class="block text-xl sm:text-3xl font-black tracking-tight">עד 5 ₪ בלבד!</span>
+                    </div>
+                </div>
+
+                <!-- 5 אייקוני האווירה והפינוקים -->
+                <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 text-center pt-1">
+                    <div class="rounded-2xl p-2 bg-gradient-to-b from-purple-100/90 to-pink-100/80 shadow-2xs">
+                        <div class="text-2xl mb-0.5">🎧</div>
+                        <div class="text-[11px] font-extrabold text-purple-950 leading-tight">מוזיקה ואווירה טובה עם DJ</div>
+                    </div>
+                    <div class="rounded-2xl p-2 bg-gradient-to-b from-amber-100/90 to-yellow-100/80 shadow-2xs">
+                        <div class="text-2xl mb-0.5">🍿</div>
+                        <div class="text-[11px] font-extrabold text-amber-950 leading-tight">פופקורן</div>
+                    </div>
+                    <div class="rounded-2xl p-2 bg-gradient-to-b from-rose-100/90 to-pink-100/80 shadow-2xs">
+                        <div class="text-2xl mb-0.5">🥤</div>
+                        <div class="text-[11px] font-extrabold text-rose-950 leading-tight">מיץ פטל</div>
+                    </div>
+                    <div class="rounded-2xl p-2 bg-gradient-to-b from-orange-100/90 to-amber-100/80 shadow-2xs">
+                        <div class="text-2xl mb-0.5">🍫</div>
+                        <div class="text-[11px] font-extrabold text-orange-950 leading-tight">כדורי שוקולד</div>
+                    </div>
+                    <div class="rounded-2xl p-2 bg-gradient-to-b from-lime-100/90 to-emerald-100/80 shadow-2xs col-span-2 sm:col-span-1">
+                        <div class="text-2xl mb-0.5">🍋</div>
+                        <div class="text-[11px] font-extrabold text-emerald-950 leading-tight">לימונדה מרעננת</div>
+                    </div>
+                </div>
+
+                <!-- ציטוט הקהילה -->
+                <div class="text-center">
+                    <span class="inline-block mint-brush-banner rounded-full px-5 py-1.5 text-xs sm:text-sm font-black text-slate-900">
+                        ♡ כי קהילה טובה מתחילה בנתינה, בשיתוף ובחיבור בין אנשים.
+                    </span>
+                </div>
+
+                <!-- שורת תאריך, שעה ומיקום -->
+                <div class="bg-white/85 rounded-2xl p-3 shadow-sm grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                    <div class="flex items-center gap-2 bg-amber-100/75 px-3 py-2 rounded-xl">
+                        <span class="text-lg">📅</span>
+                        <div class="min-w-0">
+                            <span class="block text-[10px] font-extrabold text-amber-900">תאריך:</span>
+                            <span id="promoEventDate" class="block text-xs sm:text-sm font-black text-slate-900 truncate">יעודכן בקרוב</span>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2 bg-pink-100/75 px-3 py-2 rounded-xl">
+                        <span class="text-lg">🕒</span>
+                        <div class="min-w-0">
+                            <span class="block text-[10px] font-extrabold text-pink-900">שעה:</span>
+                            <span id="promoEventTime" class="block text-xs sm:text-sm font-black text-slate-900 truncate">תעודכן בקרוב</span>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2 bg-sky-100/80 px-3 py-2 rounded-xl">
+                        <span class="text-lg">📍</span>
+                        <div class="min-w-0">
+                            <span class="block text-[10px] font-extrabold text-sky-900">מיקום:</span>
+                            <span id="promoEventLocation" class="block text-xs sm:text-sm font-black text-slate-900 truncate">מגרש הספורט, בית ספר ביאליק</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- סיום ההזמנה -->
+                <div class="text-center space-y-1.5">
+                    <div>
+                        <span class="inline-block yellow-brush-banner rounded-full px-6 py-1 font-black text-sm sm:text-lg text-slate-950">
+                            מחכים לכם, ילדים והורים!
+                        </span>
+                    </div>
+                    <div>
+                        <span class="inline-block bg-gradient-to-r from-pink-500 via-rose-500 to-fuchsia-500 text-white rounded-full px-5 py-1 text-xs sm:text-sm font-extrabold shadow-sm">
+                            בואו ליהנות מחוויה שכונתית, מהנה ומלאה בהפתעות!
+                        </span>
+                    </div>
+                </div>
+
+                <!-- אזור הרשמה כדוכן באירוע + צפייה בדוכנים קיימים (ללא פרטים אישיים) -->
+                <div class="bg-white/90 rounded-3xl p-4 sm:p-5 shadow-md space-y-4">
+                    <div class="bg-violet-50/90 p-3.5 rounded-2xl space-y-2">
+                        <div class="flex items-center justify-between">
+                            <h4 class="text-xs sm:text-sm font-extrabold text-violet-950 flex items-center gap-1.5">
+                                <i data-lucide="store" class="w-4 h-4 text-violet-700"></i>
+                                <span>דוכנים שכבר נרשמו (כדי לגוון ולמנוע כפילויות):</span>
+                            </h4>
+                            <span id="publicStallsCountBadge" class="bg-violet-200 text-violet-950 text-xs font-extrabold px-2.5 py-0.5 rounded-full">0 דוכנים</span>
+                        </div>
+                        <p class="text-[11px] text-slate-600">
+                            לפני שרושמים דוכן, הציצו מה השכנים כבר מכינים (הרשימה מוצגת ללא שמות המפעילים):
+                        </p>
+                        <div id="publicStallsListContainer" class="flex flex-wrap gap-1.5 max-h-24 overflow-y-auto pt-1"></div>
+                    </div>
+
+                    <div id="eventRegisterTriggerBox" class="text-center space-y-2">
+                        <button type="button" onclick="showEventRegisterForm()" class="w-full bg-gradient-to-l from-amber-500 via-pink-500 to-violet-500 hover:from-amber-600 hover:to-violet-600 text-white font-black py-3.5 px-6 rounded-2xl shadow-lg shadow-pink-500/25 flex items-center justify-center gap-2 text-sm sm:text-base transition-all active:scale-98 cursor-pointer">
+                            <i data-lucide="plus-circle" class="w-5 h-5"></i>
+                            <span>רוצים לפתוח דוכן באירוע? לחצו כאן לרישום כדוכן!</span>
+                        </button>
+                        <button type="button" onclick="closeEventModal()" class="text-xs text-slate-500 hover:text-slate-800 font-bold underline cursor-pointer">
+                            סגור פרסומת והמשך ללוח השכונתי
+                        </button>
+                    </div>
+
+                    <!-- טופס רישום דוכן חדש -->
+                    <form id="eventStallRegisterForm" onsubmit="handleEventStallSubmit(event)" class="hidden space-y-3 border-t border-slate-200 pt-4">
+                        <div class="flex items-center justify-between">
+                            <h4 class="font-extrabold text-slate-900 text-base flex items-center gap-2">
+                                <i data-lucide="clipboard-edit" class="w-5 h-5 text-amber-600"></i>
+                                <span>רישום דוכן חדש לאירוע</span>
+                            </h4>
+                            <button type="button" onclick="hideEventRegisterForm()" class="text-xs text-slate-500 hover:text-slate-800 font-semibold">ביטול</button>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">שם מלא / שם המשפחה * <span class="text-[10px] font-normal text-slate-400">(נשמר למנהל בלבד)</span></label>
+                                <input type="text" id="stallOwnerName" required placeholder="לדוגמה: משפחת כהן" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-sm focus:border-amber-500 outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">טלפון נייד * <span class="text-[10px] font-normal text-slate-400">(לתיאום מול המארגנים)</span></label>
+                                <input type="tel" id="stallOwnerPhone" required placeholder="050-0000000" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-sm text-left focus:border-amber-500 outline-none" dir="ltr">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">סוג הדוכן *</label>
+                                <select id="stallCategory" required class="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-sm focus:border-amber-500 outline-none">
+                                    <option value="שתייה ומרעננים">🥤 שתייה ומרעננים</option>
+                                    <option value="מאפים, עוגות ואוכל ביתי">🧁 מאפים, עוגות ואוכל ביתי</option>
+                                    <option value="בגדים, צעצועים וציוד יד 2">🧸 בגדים, צעצועים וציוד יד 2</option>
+                                    <option value="ספרים ומשחקי קופסה">📚 ספרים ומשחקי קופסה</option>
+                                    <option value="יצירה, תכשיטים ועבודת יד">🎨 יצירה, תכשיטים ועבודת יד</option>
+                                    <option value="אחר">✨ אחר</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">מה בדיוק תמכרו בדוכן? * <span class="text-[10px] font-normal text-violet-700">(יוצג לשכנים)</span></label>
+                                <input type="text" id="stallContent" required placeholder="לדוגמה: מיץ תפוזים סחוט טרי / צעצועי עץ" class="w-full px-3.5 py-2 rounded-xl border border-amber-400 bg-amber-50/40 text-sm focus:border-amber-500 outline-none">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">הערות למארגנים (אופציונלי)</label>
+                            <input type="text" id="stallNotes" placeholder="לדוגמה: זקוקים לנקודת חשמל / מביאים שולחן מתקפל" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-sm focus:border-amber-500 outline-none">
+                        </div>
+
+                        <!-- העלאת תמונות לדוכן (עד 4 תמונות) -->
+                        <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 space-y-2">
+                            <div class="flex items-center justify-between">
+                                <label class="text-xs font-bold text-slate-700 flex items-center gap-1.5">
+                                    <i data-lucide="image" class="w-4 h-4 text-amber-600"></i>
+                                    <span>תמונות להמחשה עבור המארגנים (עד 4 תמונות, אופציונלי)</span>
+                                </label>
+                                <span id="stallImageCountLabel" class="text-xs font-bold text-amber-700">0/4</span>
+                            </div>
+                            <label class="cursor-pointer flex items-center justify-center gap-2 py-2 px-3 rounded-xl border border-dashed border-amber-400 bg-white hover:bg-amber-50 text-amber-900 text-xs font-semibold transition-colors">
+                                <i data-lucide="upload" class="w-3.5 h-3.5"></i>
+                                <span>בחר תמונות מהנייד / מחשב</span>
+                                <input type="file" accept="image/*" multiple onchange="handleStallImageUpload(event)" class="hidden">
+                            </label>
+                            <div id="stallImagePreviewGrid" class="grid grid-cols-4 gap-2 empty:hidden"></div>
+                        </div>
+
+                        <button type="submit" class="w-full bg-gradient-to-l from-amber-500 to-rose-500 hover:from-amber-600 hover:to-rose-600 text-white font-extrabold py-3 px-6 rounded-xl shadow-md flex items-center justify-center gap-2 text-sm transition-all">
+                            <i data-lucide="check-circle" class="w-4 h-4"></i>
+                            <span>אשר ושריין דוכן באירוע</span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- לוגיקת JavaScript לניהול הנתונים והתצוגה -->
+    <script>
+        // פרטי התחברות מנהל מערכת (Admin)
+        let adminCredentials = {
+            username: "admin",
+            password: "euca2026"
+        };
+        let isAdminLoggedIn = false;
+
+        // מעקב אחר זמן ההתחברות האחרון של האדמין
+        const STORAGE_LAST_LOGIN_KEY = "eucalyptus_admin_last_login";
+        let lastAdminLoginTimestamp = Number(localStorage.getItem(STORAGE_LAST_LOGIN_KEY)) || (Date.now() - 24 * 60 * 60 * 1000);
+        let newRegistrationsSinceLastLogin = 0;
+
+        // קטגוריות קהילה ופנאי
+        let communityCategories = [
+            "התנדבות ועזרה הדדית",
+            "ספורט, הליכות ופנאי",
+            "הורים, ילדים ומשפחה",
+            "מסירה והשאלת ציוד",
+            "גינון ואיכות הסביבה",
+            "חיות מחמד"
+        ];
+
+        // קטגוריות עסקים ובעלי מקצוע
+        let businessCategories = [
+            "שיפוצים ותחזוקה",
+            "אוכל וקונדיטוריה",
+            "חינוך ושיעורים פרטיים",
+            "יופי, בריאות וטיפוח",
+            "מחשבים וטכנולוגיה",
+            "חנויות ומוצרים"
+        ];
+
+        // מאגר נתונים התחלתי המשלב יוזמות קהילתיות, התנדבות ועסקים מקומיים
+        const now = Date.now();
+        let listings = [
+            {
+                id: 101,
+                createdAt: now - 2 * 60 * 60 * 1000,
+                type: "community",
+                name: "יעל גולן",
+                profession: "מחפשת שותפה להליכת ערב ספורטיבית",
+                category: "ספורט, הליכות ופנאי",
+                address: "יציאה מהפארק המרכזי באקליפטוס",
+                phone: "054-3219876",
+                description: "יוצאת להליכה של כ-45 דקות בימים ראשון, שלישי וחמישי ב-20:30 ברחבי השכונה. אשמח לחברה נעימה, שיחה טובה ומוטיבציה משותפת!",
+                badge: "חיבור שכונתי",
+                actionText: "הצטרף להליכה / שלח הודעה"
+            },
+            {
+                id: 102,
+                createdAt: now - 5 * 60 * 60 * 1000,
+                type: "community",
+                name: "עומר ברק",
+                profession: "מתנדב לעזרה לקשישים וקניות מהסופר",
+                category: "התנדבות ועזרה הדדית",
+                address: "כל רחבי שכונת אקליפטוס",
+                phone: "052-6543210",
+                description: "פנוי בימי שישי בבוקר ואחה\"צ. אשמח לסייע לשכנים מבוגרים או למי שזקוק לעזרה בהבאת קניות, תרופות מבית המרקחת או תיקונים קלים בבית – באהבה וללא עלות.",
+                badge: "מתנדב בקהילה",
+                actionText: "פנה לעזרה / תיאום"
+            },
+            {
+                id: 1,
+                createdAt: now - 48 * 60 * 60 * 1000,
+                type: "business",
+                name: "אבי לוי",
+                profession: "אינסטלטור מוסמך ותיקוני צנרת",
+                category: "שיפוצים ותחזוקה",
+                address: "שכונת אקליפטוס, באר יעקב",
+                phone: "052-1234567",
+                description: "איתור נזילות, פתיחת סתימות, החלפת דודי שמש וכל עבודות האינסטלציה. הגעה מהירה תוך 15 דקות לכל בניין בשכונה! 10% הנחה לתושבי אקליפטוס.",
+                badge: "עסק מקומי",
+                actionText: "הזמן שירות / פרטים"
+            },
+            {
+                id: 103,
+                createdAt: now - 72 * 60 * 60 * 1000,
+                type: "community",
+                name: "משפחת כץ",
+                profession: "ספרייה קהילתית ומועדון משחקי קופסה",
+                category: "הורים, ילדים ומשפחה",
+                address: "המדשאה המרכזית באקליפטוס",
+                phone: "050-9988776",
+                description: "כל יום רביעי ב-17:00 אנחנו פורסים מחצלת בגינה עם ספרים ומשחקי קופסה להחלפה ומשחק משותף של ילדי והורי השכונה. מוזמנים להביא משחק ולבוא!",
+                badge: "יוזמה קהילתית",
+                actionText: "דבר איתנו / הצטרף"
+            },
+            {
+                id: 2,
+                createdAt: now - 96 * 60 * 60 * 1000,
+                type: "business",
+                name: "המטבח של מיכל",
+                profession: "קונדיטוריה ביתית ועוגות מעוצבות",
+                category: "אוכל וקונדיטוריה",
+                address: "שכונת אקליפטוס (איסוף עצמי / משלוח)",
+                phone: "054-9876543",
+                description: "אופה באהבה עוגות יום הולדת מעוצבות, עוגות שמרים טריות לשבת ומגשי אירוח מלוחים ומתוקים. משלוח חינם בתוך שכונת אקליפטוס.",
+                badge: "תוצרת בית",
+                actionText: "הזמן שירות / פרטים"
+            },
+            {
+                id: 104,
+                createdAt: now - 120 * 60 * 60 * 1000,
+                type: "community",
+                name: "איתי שמיר",
+                profession: "השאלת כלי עבודה וסולם לשכנים",
+                category: "מסירה והשאלת ציוד",
+                address: "בנייני אקליפטוס הצפוניים",
+                phone: "053-1122334",
+                description: "במקום שכל אחד יקנה מקדחה או סולם גבוה לשימוש של פעם בשנה – יש לי במחסן פטישון, מברגה, סולם 3 מטר ורתכת. מוזמנים להשאיל בשמחה!",
+                badge: "כלכלה משתפת",
+                actionText: "בקש להשאיל ציוד"
+            },
+            {
+                id: 3,
+                createdAt: now - 144 * 60 * 60 * 1000,
+                type: "business",
+                name: "דניאל כהן",
+                profession: "מורה פרטי למתמטיקה ואנגלית",
+                category: "חינוך ושיעורים פרטיים",
+                address: "שכונת אקליפטוס, באר יעקב",
+                phone: "050-5551234",
+                description: "סטודנט להנדסה, בעל ניסיון של 4 שנים בהגשה לבגרויות (3-5 יח\"ל) וחיזוק יסודות לתלמידי יסודי וחטיבה. השיעורים מתקיימים אצלי או בבית התלמיד בשכונה.",
+                badge: "עסק מקומי",
+                actionText: "הזמן שירות / פרטים"
+            },
+            {
+                id: 105,
+                createdAt: now - 168 * 60 * 60 * 1000,
+                type: "community",
+                name: "קבוצת גינה קהילתית אקליפטוס",
+                profession: "הקמת גינת תבלינים וירק שכונתית",
+                category: "גינון ואיכות הסביבה",
+                address: "הפינה הירוקה בשכונה",
+                phone: "058-4433221",
+                description: "מתארגנים קבוצה של שכנים שאוהבים אדמה וטבע להקים יחד פינת תבלינים ופרחים לרווחת כולם. לא צריך ניסיון קודם, רק ידיים טובות וחיוך!",
+                badge: "מתנדבים יחד",
+                actionText: "הצטרף לקבוצה"
+            },
+            {
+                id: 4,
+                createdAt: now - 200 * 60 * 60 * 1000,
+                type: "business",
+                name: "רונית שפירא",
+                profession: "קוסמטיקאית רפואית ופדיקור",
+                category: "יופי, בריאות וטיפוח",
+                address: "קליניקה פרטית באקליפטוס",
+                phone: "053-4447890",
+                description: "טיפולי פנים מתקדמים, הסרת שיער, עיצוב גבות ופדיקור רפואי באווירה רגועה ואינטימית ממש מתחת לבית בבאר יעקב.",
+                badge: "קליניקה בשכונה",
+                actionText: "הזמן שירות / פרטים"
+            }
+        ];
+
+        let selectedMainType = "all";
+        let selectedCategories = new Set();
+        let uploadedImagesBuffer = [];
+
+        // נתוני אירוע הפנינג / גראז' סייל ודוכנים
+        let eventDetails = {
+            title: "הפנינג גראז' סייל 🎪",
+            date: "יעודכן בקרוב",
+            time: "תעודכן בקרוב",
+            location: "מגרש הספורט, בית ספר ביאליק",
+            description: "מכירה קהילתית של פריטים יד שנייה במצב מצוין! בואו לקנות, למכור, להחליף ולמצוא אוצרות במחירים שווים!",
+            autoPopup: true
+        };
+
+        let eventStalls = [
+            {
+                id: 501,
+                ownerName: "משפחת אברהמי",
+                phone: "052-8877665",
+                category: "שתייה ומרעננים",
+                content: "דוכן לימונדה קרה ונענע טרייה",
+                notes: "מביאים צידנית ושולחן קטן",
+                images: []
+            },
+            {
+                id: 502,
+                ownerName: "נועה רז",
+                phone: "054-7766554",
+                category: "מאפים, עוגות ואוכל ביתי",
+                content: "עוגיות שוקולד צ'יפס ומאפינס ביתיים",
+                notes: "ללא אגוזים",
+                images: []
+            },
+            {
+                id: 503,
+                ownerName: "משפחת סלע",
+                phone: "050-3344556",
+                category: "בגדים, צעצועים וציוד יד 2",
+                content: "צעצועי ילדים, לגו ובגדי תינוקות במצב מעולה",
+                notes: "צריכים מקום בצל",
+                images: []
+            }
+        ];
+        let stallImagesBuffer = [];
+
+        // פלטת צבעי פסטל עדינים ייחודית לכל קטגוריה
+        const pastelPalettes = [
+            { topBar: "from-rose-300 via-pink-200 to-rose-200", border: "border-rose-200/80 hover:border-rose-300", badge: "bg-rose-100/90 text-rose-800", title: "text-rose-600", dot: "bg-rose-400" },
+            { topBar: "from-sky-300 via-cyan-200 to-blue-200", border: "border-sky-200/80 hover:border-sky-300", badge: "bg-sky-100/90 text-sky-800", title: "text-sky-700", dot: "bg-sky-400" },
+            { topBar: "from-violet-300 via-purple-200 to-fuchsia-200", border: "border-violet-200/80 hover:border-violet-300", badge: "bg-violet-100/90 text-violet-800", title: "text-violet-700", dot: "bg-violet-400" },
+            { topBar: "from-amber-300 via-yellow-200 to-orange-200", border: "border-amber-200/80 hover:border-amber-300", badge: "bg-amber-100/90 text-amber-800", title: "text-amber-700", dot: "bg-amber-400" },
+            { topBar: "from-emerald-300 via-teal-200 to-green-200", border: "border-emerald-200/80 hover:border-emerald-300", badge: "bg-emerald-100/90 text-emerald-800", title: "text-emerald-700", dot: "bg-emerald-400" },
+            { topBar: "from-orange-300 via-amber-200 to-rose-200", border: "border-orange-200/80 hover:border-orange-300", badge: "bg-orange-100/90 text-orange-800", title: "text-orange-700", dot: "bg-orange-400" },
+            { topBar: "from-indigo-300 via-blue-200 to-violet-200", border: "border-indigo-200/80 hover:border-indigo-300", badge: "bg-indigo-100/90 text-indigo-800", title: "text-indigo-700", dot: "bg-indigo-400" },
+            { topBar: "from-pink-300 via-fuchsia-200 to-rose-200", border: "border-pink-200/80 hover:border-pink-300", badge: "bg-pink-100/90 text-pink-800", title: "text-pink-700", dot: "bg-pink-400" },
+            { topBar: "from-teal-300 via-cyan-200 to-emerald-200", border: "border-teal-200/80 hover:border-teal-300", badge: "bg-teal-100/90 text-teal-800", title: "text-teal-700", dot: "bg-teal-400" },
+            { topBar: "from-lime-300 via-emerald-200 to-teal-200", border: "border-lime-200/80 hover:border-lime-300", badge: "bg-lime-100/90 text-lime-800", title: "text-lime-700", dot: "bg-lime-500" },
+            { topBar: "from-fuchsia-300 via-pink-200 to-purple-200", border: "border-fuchsia-200/80 hover:border-fuchsia-300", badge: "bg-fuchsia-100/90 text-fuchsia-800", title: "text-fuchsia-700", dot: "bg-fuchsia-400" },
+            { topBar: "from-cyan-300 via-sky-200 to-teal-200", border: "border-cyan-200/80 hover:border-cyan-300", badge: "bg-cyan-100/90 text-cyan-800", title: "text-cyan-700", dot: "bg-cyan-400" }
+        ];
+
+        function getCategoryPastelStyle(categoryName) {
+            const allCats = [...communityCategories, ...businessCategories];
+            let index = allCats.indexOf(categoryName);
+            if (index === -1) {
+                let hash = 0;
+                for (let i = 0; i < categoryName.length; i++) {
+                    hash = categoryName.charCodeAt(i) + ((hash << 5) - hash);
+                }
+                index = Math.abs(hash);
+            }
+            return pastelPalettes[index % pastelPalettes.length];
+        }
+
+        // אתחול הדף בעת הטעינה
+        document.addEventListener("DOMContentLoaded", () => {
+            renderCategoryButtons();
+            filterListings();
+            updateFormCategories();
+            syncEventPromoUI();
+            lucide.createIcons();
+
+            if (eventDetails.autoPopup) {
+                setTimeout(() => {
+                    openEventModal();
+                }, 450);
+            }
+        });
+
+        function selectMainType(type) {
+            selectedMainType = type;
+            selectedCategories.clear();
+
+            const tabs = ['all', 'community', 'business'];
+            tabs.forEach(t => {
+                const btn = document.getElementById(`tab-${t}`);
+                if (t === type) {
+                    if (t === 'all') {
+                        btn.className = "flex-1 py-2 px-3 sm:px-4 rounded-xl text-xs sm:text-base font-bold transition-all flex items-center justify-center gap-1.5 bg-violet-100 text-violet-900 shadow-sm";
+                    } else if (t === 'community') {
+                        btn.className = "flex-1 py-2 px-3 sm:px-4 rounded-xl text-xs sm:text-base font-bold transition-all flex items-center justify-center gap-1.5 bg-rose-100 text-rose-900 shadow-sm";
+                    } else {
+                        btn.className = "flex-1 py-2 px-3 sm:px-4 rounded-xl text-xs sm:text-base font-bold transition-all flex items-center justify-center gap-1.5 bg-sky-100 text-sky-900 shadow-sm";
+                    }
+                } else {
+                    btn.className = "flex-1 py-2 px-3 sm:px-4 rounded-xl text-xs sm:text-base font-bold transition-all flex items-center justify-center gap-1.5 text-slate-600 hover:bg-slate-50";
+                }
+            });
+
+            renderCategoryButtons();
+            filterListings();
+        }
+
+        function toggleFilterPanel(event) {
+            if (event) event.stopPropagation();
+            const panel = document.getElementById("filterDropdownPanel");
+            const chevron = document.getElementById("filterChevron");
+            const isHidden = panel.classList.contains("hidden");
+            
+            if (isHidden) {
+                panel.classList.remove("hidden");
+                chevron.classList.add("rotate-180");
+            } else {
+                panel.classList.add("hidden");
+                chevron.classList.remove("rotate-180");
+            }
+        }
+
+        document.addEventListener("click", (e) => {
+            const wrapper = document.getElementById("filterDropdownWrapper");
+            const panel = document.getElementById("filterDropdownPanel");
+            const chevron = document.getElementById("filterChevron");
+            if (wrapper && panel && !wrapper.contains(e.target) && !panel.classList.contains("hidden")) {
+                panel.classList.add("hidden");
+                if (chevron) chevron.classList.remove("rotate-180");
+            }
+        });
+
+        function renderCategoryButtons() {
+            const container = document.getElementById("categoryCheckboxesContainer");
+            const chipsContainer = document.getElementById("selectedCategoryChips");
+            const badge = document.getElementById("activeFiltersBadge");
+            let availableCategories = [];
+
+            if (selectedMainType === "community") {
+                availableCategories = [...communityCategories];
+            } else if (selectedMainType === "business") {
+                availableCategories = [...businessCategories];
+            } else {
+                availableCategories = [...communityCategories, ...businessCategories];
+            }
+
+            container.innerHTML = availableCategories.map(cat => {
+                const isChecked = selectedCategories.has(cat);
+                const style = getCategoryPastelStyle(cat);
+                return `
+                    <label class="flex items-center justify-between gap-2.5 p-2 rounded-xl hover:bg-violet-50/70 cursor-pointer transition-colors select-none">
+                        <div class="flex items-center gap-2.5">
+                            <input type="checkbox" ${isChecked ? 'checked' : ''} onchange="toggleCategoryCheckbox('${escapeHTML(cat)}')" 
+                                class="w-4 h-4 rounded accent-violet-600 cursor-pointer">
+                            <span class="w-2.5 h-2.5 rounded-full ${style.dot} shrink-0"></span>
+                            <span class="text-xs sm:text-sm font-medium text-slate-700">${escapeHTML(cat)}</span>
+                        </div>
+                    </label>
+                `;
+            }).join("");
+
+            if (selectedCategories.size > 0) {
+                badge.textContent = selectedCategories.size;
+                badge.classList.remove("hidden");
+                chipsContainer.innerHTML = Array.from(selectedCategories).map(cat => {
+                    const style = getCategoryPastelStyle(cat);
+                    return `
+                        <span class="${style.badge} text-xs font-bold px-2.5 py-1 rounded-full inline-flex items-center gap-1.5">
+                            <span>${escapeHTML(cat)}</span>
+                            <button type="button" onclick="toggleCategoryCheckbox('${escapeHTML(cat)}')" class="hover:opacity-75">
+                                <i data-lucide="x" class="w-3 h-3"></i>
+                            </button>
+                        </span>
+                    `;
+                }).join("");
+            } else {
+                badge.classList.add("hidden");
+                chipsContainer.innerHTML = "";
+            }
+            lucide.createIcons();
+        }
+
+        function toggleCategoryCheckbox(category) {
+            if (selectedCategories.has(category)) {
+                selectedCategories.delete(category);
+            } else {
+                selectedCategories.add(category);
+            }
+            renderCategoryButtons();
+            filterListings();
+        }
+
+        function clearSelectedCategories() {
+            selectedCategories.clear();
+            renderCategoryButtons();
+            filterListings();
+        }
+
+        function filterListings() {
+            const searchTerm = document.getElementById("searchInput").value.trim().toLowerCase();
+            const sortOrder = document.getElementById("sortOrderSelect").value;
+            const clearBtn = document.getElementById("clearSearchBtn");
+            
+            if (searchTerm.length > 0) {
+                clearBtn.classList.remove("hidden");
+            } else {
+                clearBtn.classList.add("hidden");
+            }
+
+            const filtered = listings.filter(item => {
+                const matchesMainType = selectedMainType === "all" || item.type === selectedMainType;
+                const matchesCategory = selectedCategories.size === 0 || selectedCategories.has(item.category);
+                const matchesText = 
+                    item.name.toLowerCase().includes(searchTerm) ||
+                    item.profession.toLowerCase().includes(searchTerm) ||
+                    item.description.toLowerCase().includes(searchTerm) ||
+                    item.address.toLowerCase().includes(searchTerm) ||
+                    item.category.toLowerCase().includes(searchTerm) ||
+                    (item.badge && item.badge.toLowerCase().includes(searchTerm));
+                
+                return matchesMainType && matchesCategory && matchesText;
+            });
+
+            filtered.sort((a, b) => {
+                const timeA = a.createdAt || a.id;
+                const timeB = b.createdAt || b.id;
+                return sortOrder === "newest" ? timeB - timeA : timeA - timeB;
+            });
+
+            renderListings(filtered);
+        }
+
+        function clearSearch() {
+            document.getElementById("searchInput").value = "";
+            filterListings();
+        }
+
+        function resetAllFilters() {
+            selectedCategories.clear();
+            selectMainType('all');
+            document.getElementById("searchInput").value = "";
+            document.getElementById("sortOrderSelect").value = "newest";
+            filterListings();
+        }
+
+        function renderListings(items) {
+            const grid = document.getElementById("listingsGrid");
+            const emptyState = document.getElementById("emptyState");
+            const resultsCount = document.getElementById("resultsCount");
+
+            resultsCount.textContent = `${items.length} ${items.length === 1 ? 'פרסום' : 'פרסומים'}`;
+
+            if (items.length === 0) {
+                grid.innerHTML = "";
+                emptyState.classList.remove("hidden");
+                lucide.createIcons();
+                return;
+            }
+
+            emptyState.classList.add("hidden");
+            grid.innerHTML = items.map(item => {
+                const isCommunity = item.type === "community";
+                const catStyle = getCategoryPastelStyle(item.category);
+                
+                const statusBadgeStyle = "bg-amber-100/90 text-amber-800 border border-amber-200/60";
+                const statusIcon = isCommunity ? "heart" : "store";
+                const btnStyle = isCommunity 
+                    ? "bg-gradient-to-l from-rose-400 to-pink-400 hover:from-rose-500 hover:to-pink-500 text-white shadow-sm shadow-rose-200" 
+                    : "bg-gradient-to-l from-violet-500 to-indigo-400 hover:from-violet-600 hover:to-indigo-500 text-white shadow-sm shadow-violet-200";
+                const btnIcon = isCommunity ? "message-circle-heart" : "phone";
+                const btnLabel = item.actionText || (isCommunity ? "צור קשר והתחבר" : "הזמן שירות / פרטים");
+
+                const hasImages = Array.isArray(item.images) && item.images.length > 0;
+                const imagesHTML = hasImages ? `
+                    <div class="grid ${item.images.length === 1 ? 'grid-cols-1' : 'grid-cols-2'} gap-2 mb-4 rounded-2xl overflow-hidden">
+                        ${item.images.slice(0, 4).map((imgSrc, idx) => `
+                            <img src="${imgSrc}" alt="תמונה ${idx + 1}" class="w-full ${item.images.length === 1 ? 'h-44' : 'h-28'} object-cover rounded-xl border border-slate-100">
+                        `).join("")}
+                    </div>
+                ` : "";
+
+                return `
+                <div class="bg-white rounded-3xl p-6 border ${catStyle.border} shadow-sm card-hover flex flex-col justify-between relative overflow-hidden">
+                    <div class="absolute top-0 right-0 left-0 h-2 bg-gradient-to-l ${catStyle.topBar}"></div>
+
+                    <div class="pt-1">
+                        <div class="flex items-center justify-between gap-2 mb-4">
+                            <span class="${catStyle.badge} text-xs font-bold px-3 py-1 rounded-full">
+                                ${escapeHTML(item.category)}
+                            </span>
+                            <span class="${statusBadgeStyle} text-xs font-semibold px-2.5 py-1 rounded-full flex items-center gap-1">
+                                <i data-lucide="${statusIcon}" class="w-3 h-3"></i>
+                                ${escapeHTML(item.badge || (isCommunity ? 'קהילה' : 'עסק מקומי'))}
+                            </span>
+                        </div>
+
+                        <h4 class="text-xl font-extrabold text-slate-800 mb-1">${escapeHTML(item.name)}</h4>
+                        <p class="${catStyle.title} font-bold text-sm mb-3">${escapeHTML(item.profession)}</p>
+
+                        <p class="text-slate-600 text-sm leading-relaxed mb-4">
+                            ${escapeHTML(item.description)}
+                        </p>
+
+                        ${imagesHTML}
+                    </div>
+
+                    <div class="pt-4 border-t border-slate-100 space-y-4">
+                        <div class="flex items-center gap-2 text-slate-500 text-xs sm:text-sm">
+                            <i data-lucide="map-pin" class="w-4 h-4 text-violet-400 shrink-0"></i>
+                            <span class="truncate">${escapeHTML(item.address)}</span>
+                        </div>
+
+                        <div class="flex items-center gap-2">
+                            <button type="button" onclick="openContactModal(${item.id})" class="w-full ${btnStyle} font-semibold py-2.5 px-4 rounded-2xl transition-all flex items-center justify-center gap-2 text-sm">
+                                <i data-lucide="${btnIcon}" class="w-4 h-4"></i>
+                                <span>${escapeHTML(btnLabel)}</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `}).join("");
+
+            lucide.createIcons();
+        }
+
+        // ניהול העלאת תמונות בטופס (עד 4 תמונות)
+        function handleImageUpload(event) {
+            const files = Array.from(event.target.files || []);
+            if (files.length === 0) return;
+
+            const remainingSlots = 4 - uploadedImagesBuffer.length;
+            if (remainingSlots <= 0) {
+                showToast("ניתן להעלות מקסימום 4 תמונות למודעה.");
+                event.target.value = "";
+                return;
+            }
+
+            if (files.length > remainingSlots) {
+                showToast(`ניתן לצרף עד 4 תמונות בסך הכל (נבחרו ${remainingSlots} הראשונות).`);
+            }
+
+            const filesToProcess = files.slice(0, remainingSlots);
+            filesToProcess.forEach(file => {
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    if (uploadedImagesBuffer.length < 4) {
+                        uploadedImagesBuffer.push(e.target.result);
+                        renderImagePreviews();
+                    }
+                };
+                reader.readAsDataURL(file);
+            });
+
+            event.target.value = "";
+        }
+
+        function removeUploadedImage(index) {
+            uploadedImagesBuffer.splice(index, 1);
+            renderImagePreviews();
+        }
+
+        function renderImagePreviews() {
+            const grid = document.getElementById("imagePreviewGrid");
+            const countLabel = document.getElementById("imageCountLabel");
+            countLabel.textContent = `${uploadedImagesBuffer.length}/4`;
+
+            grid.innerHTML = uploadedImagesBuffer.map((src, idx) => `
+                <div class="relative group rounded-xl overflow-hidden border border-violet-200 aspect-square bg-white">
+                    <img src="${src}" alt="תצוגה מקדימה" class="w-full h-full object-cover">
+                    <button type="button" onclick="removeUploadedImage(${idx})" class="absolute top-1 left-1 bg-slate-900/75 hover:bg-rose-600 text-white rounded-full p-1 transition-colors" title="הסר תמונה">
+                        <i data-lucide="x" class="w-3 h-3"></i>
+                    </button>
+                </div>
+            `).join("");
+            lucide.createIcons();
+        }
+
+        function updateFormCategories() {
+            const postType = document.querySelector('input[name="postType"]:checked').value;
+            const selectEl = document.getElementById("inputCategory");
+            const labelTitle = document.getElementById("labelTitle");
+            const inputProfession = document.getElementById("inputProfession");
+            const inputDescription = document.getElementById("inputDescription");
+
+            if (postType === "community") {
+                selectEl.innerHTML = communityCategories.map(cat => `<option value="${escapeHTML(cat)}">${escapeHTML(cat)}</option>`).join("");
+                labelTitle.textContent = "כותרת היוזמה / הבקשה *";
+                inputProfession.placeholder = "לדוגמה: מחפשת שותפה להליכת ערב / מתנדב לקניות";
+                inputDescription.placeholder = "ספרו לשכנים: מתי נוח לכם, איפה נפגשים, או איך אפשר לעזור...";
+            } else {
+                selectEl.innerHTML = businessCategories.map(cat => `<option value="${escapeHTML(cat)}">${escapeHTML(cat)}</option>`).join("");
+                labelTitle.textContent = "מקצוע / כותרת העסק *";
+                inputProfession.placeholder = "לדוגמה: אינסטלטור מוסמך / עוגות ביתיות";
+                inputDescription.placeholder = "ספרו לשכנים במה אתם מתמחים, שעות פעילות, והטבות לתושבי השכונה...";
+            }
+        }
+
+        function openAddModal() {
+            updateFormCategories();
+            document.getElementById("addModal").classList.remove("hidden");
+        }
+
+        function closeAddModal() {
+            document.getElementById("addModal").classList.add("hidden");
+            document.getElementById("addBusinessForm").reset();
+            uploadedImagesBuffer = [];
+            renderImagePreviews();
+            updateFormCategories();
+        }
+
+        function handleFormSubmit(event) {
+            event.preventDefault();
+
+            const postType = document.querySelector('input[name="postType"]:checked').value;
+            const isCommunity = postType === "community";
+
+            const newEntry = {
+                id: Date.now(),
+                createdAt: Date.now(),
+                type: postType,
+                name: document.getElementById("inputName").value.trim(),
+                profession: document.getElementById("inputProfession").value.trim(),
+                category: document.getElementById("inputCategory").value,
+                address: document.getElementById("inputAddress").value.trim(),
+                phone: document.getElementById("inputPhone").value.trim(),
+                description: document.getElementById("inputDescription").value.trim(),
+                images: [...uploadedImagesBuffer],
+                badge: isCommunity ? "חדש בקהילה" : "חדש בשכונה",
+                actionText: isCommunity ? "צור קשר והתחבר" : "הזמן שירות / פרטים"
+            };
+
+            listings.unshift(newEntry);
+            selectMainType('all');
+            document.getElementById("searchInput").value = "";
+            filterListings();
+
+            closeAddModal();
+            showToast(isCommunity ? "היוזמה הקהילתית שלך פורסמה בלוח השכונתי!" : "כרטיס העסק שלך פורסם בהצלחה!");
+        }
+
+        function openContactModal(id) {
+            const item = listings.find(b => b.id === id);
+            if (!item) return;
+
+            const isCommunity = item.type === "community";
+            const cleanPhone = item.phone.replace(/\D/g, '');
+            const waPhone = cleanPhone.startsWith('0') ? '972' + cleanPhone.substring(1) : cleanPhone;
+            
+            const rawMessage = isCommunity 
+                ? `היי ${item.name}, ראיתי את הפרסום שלך בלוח הקהילתי של שכונת אקליפטוס לגבי "${item.profession}" ואשמח להתחבר!`
+                : `היי ${item.name}, הגעתי אליך דרך הלוח הקהילתי של שכונת אקליפטוס בבאר יעקב! אשמח לקבל פרטים לגבי ${item.profession}.`;
+            
+            const waMessage = encodeURIComponent(rawMessage);
+            const badgeColor = isCommunity ? "bg-rose-50 text-rose-700" : "bg-teal-50 text-teal-700";
+            const subtitleColor = isCommunity ? "text-rose-600" : "text-teal-600";
+
+            const modalBody = document.getElementById("contactModalBody");
+            modalBody.innerHTML = `
+                <div class="text-center space-y-2 pb-4 border-b border-slate-100">
+                    <span class="${badgeColor} text-xs font-bold px-3 py-1 rounded-full">${escapeHTML(item.category)}</span>
+                    <h4 class="text-2xl font-extrabold text-slate-900">${escapeHTML(item.name)}</h4>
+                    <p class="${subtitleColor} font-medium">${escapeHTML(item.profession)}</p>
+                </div>
+
+                <div class="space-y-3 bg-slate-50 p-4 rounded-2xl text-sm">
+                    <div class="flex items-center justify-between">
+                        <span class="text-slate-500 flex items-center gap-2"><i data-lucide="map-pin" class="w-4 h-4 text-teal-600"></i> מיקום בשכונה:</span>
+                        <span class="font-semibold text-slate-800">${escapeHTML(item.address)}</span>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <span class="text-slate-500 flex items-center gap-2"><i data-lucide="phone" class="w-4 h-4 text-teal-600"></i> טלפון:</span>
+                        <span class="font-bold text-slate-900 text-base" dir="ltr">${escapeHTML(item.phone)}</span>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+                    <a href="tel:${cleanPhone}" class="bg-slate-900 hover:bg-slate-800 text-white font-semibold py-3 px-4 rounded-xl flex items-center justify-center gap-2 transition-colors">
+                        <i data-lucide="phone-outgoing" class="w-5 h-5 text-teal-400"></i>
+                        <span>חייג עכשיו</span>
+                    </a>
+                    <a href="https://wa.me/${waPhone}?text=${waMessage}" target="_blank" rel="noopener noreferrer" class="bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-3 px-4 rounded-xl flex items-center justify-center gap-2 transition-colors">
+                        <i data-lucide="message-circle" class="w-5 h-5"></i>
+                        <span>שלח וואטסאפ</span>
+                    </a>
+                </div>
+                
+                <button type="button" onclick="copyPhoneNumber('${escapeHTML(item.phone)}')" class="w-full text-center text-xs text-slate-500 hover:text-teal-600 font-medium pt-2 flex items-center justify-center gap-1.5">
+                    <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                    <span>העתק מספר טלפון</span>
+                </button>
+            `;
+
+            document.getElementById("contactModal").classList.remove("hidden");
+            lucide.createIcons();
+        }
+
+        function closeContactModal() {
+            document.getElementById("contactModal").classList.add("hidden");
+        }
+
+        function copyPhoneNumber(phone) {
+            const tempInput = document.createElement("input");
+            tempInput.value = phone;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand("copy");
+            document.body.removeChild(tempInput);
+            showToast("מספר הטלפון הועתק ללוח!");
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById("toastNotification");
+            document.getElementById("toastMessage").textContent = message;
+            toast.classList.remove("opacity-0", "pointer-events-none", "translate-y-4");
+            
+            setTimeout(() => {
+                toast.classList.add("opacity-0", "pointer-events-none", "translate-y-4");
+            }, 3500);
+        }
+
+        function escapeHTML(str) {
+            if (!str) return "";
+            return String(str)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+
+        // ==========================================
+        // לוגיקת דאשבורד ניהול ואבטחת אדמין
+        // ==========================================
+
+        function toggleAdminMenu(event) {
+            if (event) event.stopPropagation();
+            const menu = document.getElementById("adminDropdownMenu");
+            menu.classList.toggle("hidden");
+        }
+
+        document.addEventListener("click", () => {
+            const menu = document.getElementById("adminDropdownMenu");
+            if (menu && !menu.classList.contains("hidden")) {
+                menu.classList.add("hidden");
+            }
+        });
+
+        function openAdminGate() {
+            if (isAdminLoggedIn) {
+                openAdminDashboard();
+            } else {
+                document.getElementById("loginErrorMsg").classList.add("hidden");
+                document.getElementById("adminUsernameInput").value = "";
+                document.getElementById("adminPasswordInput").value = "";
+                document.getElementById("adminLoginModal").classList.remove("hidden");
+            }
+        }
+
+        function closeAdminLoginModal() {
+            document.getElementById("adminLoginModal").classList.add("hidden");
+        }
+
+        function handleAdminLogin(event) {
+            event.preventDefault();
+            const user = document.getElementById("adminUsernameInput").value.trim();
+            const pass = document.getElementById("adminPasswordInput").value.trim();
+
+            if (user === adminCredentials.username && pass === adminCredentials.password) {
+                newRegistrationsSinceLastLogin = listings.filter(item => (item.createdAt || 0) > lastAdminLoginTimestamp).length;
+                const prevDate = new Date(lastAdminLoginTimestamp);
+                const formattedPrevTime = prevDate.toLocaleTimeString('he-IL', { hour: '2-digit', minute: '2-digit' });
+                document.getElementById("lastLoginTimeLabel").textContent = `(מאז ${formattedPrevTime})`;
+
+                lastAdminLoginTimestamp = Date.now();
+                localStorage.setItem(STORAGE_LAST_LOGIN_KEY, String(lastAdminLoginTimestamp));
+
+                isAdminLoggedIn = true;
+                closeAdminLoginModal();
+                updateAdminNavButton();
+                openAdminDashboard();
+                showToast("התחברת בהצלחה כמנהל קהילה!");
+            } else {
+                document.getElementById("loginErrorMsg").classList.remove("hidden");
+            }
+        }
+
+        function logoutAdmin() {
+            isAdminLoggedIn = false;
+            closeAdminDashboard();
+            updateAdminNavButton();
+            showToast("התנתקת ממצב ניהול.");
+        }
+
+        function updateAdminNavButton() {
+            const btn = document.getElementById("adminNavBtn");
+            if (isAdminLoggedIn) {
+                btn.className = "w-full text-right px-3.5 py-2.5 rounded-xl text-sm font-bold text-violet-900 bg-violet-100/70 hover:bg-violet-100 flex items-center gap-2 transition-colors";
+                btn.innerHTML = `<i data-lucide="layout-dashboard" class="w-4 h-4 text-violet-700"></i><span>דאשבורד ניהול</span>`;
+            } else {
+                btn.className = "w-full text-right px-3.5 py-2.5 rounded-xl text-sm font-semibold text-violet-800 hover:bg-violet-50 flex items-center gap-2 transition-colors";
+                btn.innerHTML = `<i data-lucide="shield-check" class="w-4 h-4 text-violet-600"></i><span>ניהול קהילה</span>`;
+            }
+            lucide.createIcons();
+        }
+
+        function openAdminDashboard() {
+            refreshDashboardData();
+            document.getElementById("adminDashboardModal").classList.remove("hidden");
+            lucide.createIcons();
+        }
+
+        function closeAdminDashboard() {
+            document.getElementById("adminDashboardModal").classList.add("hidden");
+        }
+
+        function switchAdminTab(tabName) {
+            const sections = ['Users', 'Event', 'Categories', 'Security'];
+            sections.forEach(sec => {
+                const secEl = document.getElementById(`adminSection${sec}`);
+                const tabEl = document.getElementById(`adminTab${sec}`);
+                if (sec.toLowerCase() === tabName) {
+                    secEl.classList.remove("hidden");
+                    tabEl.className = "px-4 py-2.5 font-bold text-sm border-b-2 border-teal-600 text-teal-700 flex items-center gap-2 whitespace-nowrap";
+                } else {
+                    secEl.classList.add("hidden");
+                    tabEl.className = "px-4 py-2.5 font-bold text-sm border-b-2 border-transparent text-slate-500 hover:text-slate-800 flex items-center gap-2 whitespace-nowrap";
+                }
+            });
+
+            if (tabName === 'security') {
+                document.getElementById("settingsAdminUser").value = adminCredentials.username;
+                document.getElementById("settingsAdminPass").value = adminCredentials.password;
+            }
+            lucide.createIcons();
+        }
+
+        function refreshDashboardData() {
+            document.getElementById("statTotalUsers").textContent = listings.length;
+            document.getElementById("statNewSinceLogin").textContent = `+${newRegistrationsSinceLastLogin}`;
+            document.getElementById("statCommunityCount").textContent = listings.filter(i => i.type === 'community').length;
+            document.getElementById("statBusinessCount").textContent = listings.filter(i => i.type === 'business').length;
+            document.getElementById("statCategoriesCount").textContent = communityCategories.length + businessCategories.length;
+
+            renderAdminUsersTable();
+            renderAdminCategoriesLists();
+            renderAdminEventPanel();
+        }
+
+        function renderAdminUsersTable() {
+            const tbody = document.getElementById("adminUsersTableBody");
+            const search = (document.getElementById("adminUserSearch").value || "").trim().toLowerCase();
+
+            const filtered = listings.filter(item => 
+                item.name.toLowerCase().includes(search) ||
+                item.profession.toLowerCase().includes(search) ||
+                item.phone.includes(search) ||
+                item.category.toLowerCase().includes(search) ||
+                (item.badge && item.badge.toLowerCase().includes(search))
+            );
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="7" class="py-8 text-center text-slate-400">לא נמצאו משתמשים התואמים לחיפוש</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = filtered.map(item => {
+                const isComm = item.type === 'community';
+                return `
+                    <tr class="hover:bg-slate-50/80 transition-colors">
+                        <td class="py-3 px-4 font-bold text-slate-900">${escapeHTML(item.name)}</td>
+                        <td class="py-3 px-4">
+                            <span class="px-2.5 py-1 rounded-full text-xs font-bold ${isComm ? 'bg-rose-100 text-rose-800' : 'bg-sky-100 text-sky-800'}">
+                                ${isComm ? 'קהילה' : 'עסק'}
+                            </span>
+                        </td>
+                        <td class="py-3 px-4">
+                            <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-100 text-amber-800 border border-amber-200/70">
+                                ${escapeHTML(item.badge || 'רגיל')}
+                            </span>
+                        </td>
+                        <td class="py-3 px-4 text-slate-600 text-xs font-medium">${escapeHTML(item.category)}</td>
+                        <td class="py-3 px-4 text-slate-700 max-w-xs truncate">${escapeHTML(item.profession)}</td>
+                        <td class="py-3 px-4 text-slate-600 font-mono text-xs" dir="ltr">${escapeHTML(item.phone)}</td>
+                        <td class="py-3 px-4">
+                            <div class="flex items-center justify-center gap-2">
+                                <button type="button" onclick="openEditUserModal(${item.id})" class="p-1.5 rounded-lg bg-slate-100 hover:bg-violet-100 text-slate-600 hover:text-violet-700 transition-colors" title="ערוך פרטים ותגית">
+                                    <i data-lucide="edit-2" class="w-4 h-4"></i>
+                                </button>
+                                <button type="button" onclick="askDeleteUser(${item.id}, '${escapeHTML(item.name)}')" class="p-1.5 rounded-lg bg-slate-100 hover:bg-rose-100 text-slate-600 hover:text-rose-600 transition-colors" title="הסר משתמש מהאתר">
+                                    <i data-lucide="trash-2" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            }).join("");
+
+            lucide.createIcons();
+        }
+
+        function openEditUserModal(id) {
+            const item = listings.find(u => u.id === id);
+            if (!item) return;
+
+            document.getElementById("editUserId").value = item.id;
+            document.getElementById("editUserName").value = item.name;
+            document.getElementById("editUserType").value = item.type;
+            populateEditCategories();
+            document.getElementById("editUserCategory").value = item.category;
+            document.getElementById("editUserBadge").value = item.badge || "";
+            document.getElementById("editUserPhone").value = item.phone;
+            document.getElementById("editUserProfession").value = item.profession;
+            document.getElementById("editUserAddress").value = item.address;
+            document.getElementById("editUserDescription").value = item.description;
+
+            document.getElementById("editUserModal").classList.remove("hidden");
+            lucide.createIcons();
+        }
+
+        function populateEditCategories() {
+            const type = document.getElementById("editUserType").value;
+            const cats = type === "community" ? communityCategories : businessCategories;
+            document.getElementById("editUserCategory").innerHTML = cats.map(c => `<option value="${escapeHTML(c)}">${escapeHTML(c)}</option>`).join("");
+        }
+
+        function closeEditUserModal() {
+            document.getElementById("editUserModal").classList.add("hidden");
+        }
+
+        function saveEditedUser(event) {
+            event.preventDefault();
+            const id = Number(document.getElementById("editUserId").value);
+            const idx = listings.findIndex(u => u.id === id);
+            if (idx === -1) return;
+
+            const newType = document.getElementById("editUserType").value;
+            listings[idx] = {
+                ...listings[idx],
+                name: document.getElementById("editUserName").value.trim(),
+                type: newType,
+                category: document.getElementById("editUserCategory").value,
+                badge: document.getElementById("editUserBadge").value.trim(),
+                phone: document.getElementById("editUserPhone").value.trim(),
+                profession: document.getElementById("editUserProfession").value.trim(),
+                address: document.getElementById("editUserAddress").value.trim(),
+                description: document.getElementById("editUserDescription").value.trim(),
+                actionText: newType === "community" ? "צור קשר והתחבר" : "הזמן שירות / פרטים"
+            };
+
+            closeEditUserModal();
+            refreshDashboardData();
+            filterListings();
+            showToast("פרטי המשתמש והתגית עודכנו בהצלחה!");
+        }
+
+        function askDeleteUser(id, userName) {
+            document.getElementById("confirmDeleteTitle").textContent = `להסיר את "${userName}" מהאתר?`;
+            document.getElementById("confirmDeleteText").textContent = "פעולה זו תמחק את המשתמש ואת הכרטיס שלו לצמיתות.";
+            const actionBtn = document.getElementById("confirmDeleteActionBtn");
+            actionBtn.onclick = () => {
+                listings = listings.filter(u => u.id !== id);
+                closeConfirmDelete();
+                refreshDashboardData();
+                filterListings();
+                showToast("המשתמש והכרטיס הוסרו בהצלחה.");
+            };
+            document.getElementById("confirmDeleteModal").classList.remove("hidden");
+            lucide.createIcons();
+        }
+
+        function closeConfirmDelete() {
+            document.getElementById("confirmDeleteModal").classList.add("hidden");
+        }
+
+        function renderAdminCategoriesLists() {
+            const commList = document.getElementById("adminCommunityCatList");
+            const busList = document.getElementById("adminBusinessCatList");
+
+            commList.innerHTML = communityCategories.map(cat => `
+                <li class="py-2.5 flex items-center justify-between text-sm">
+                    <span class="font-medium text-slate-800">${escapeHTML(cat)}</span>
+                    <button type="button" onclick="askDeleteCategory('community', '${escapeHTML(cat)}')" class="text-slate-400 hover:text-rose-600 p-1 rounded-lg transition-colors" title="מחק קטגוריה">
+                        <i data-lucide="trash-2" class="w-4 h-4"></i>
+                    </button>
+                </li>
+            `).join("");
+
+            busList.innerHTML = businessCategories.map(cat => `
+                <li class="py-2.5 flex items-center justify-between text-sm">
+                    <span class="font-medium text-slate-800">${escapeHTML(cat)}</span>
+                    <button type="button" onclick="askDeleteCategory('business', '${escapeHTML(cat)}')" class="text-slate-400 hover:text-rose-600 p-1 rounded-lg transition-colors" title="מחק קטגוריה">
+                        <i data-lucide="trash-2" class="w-4 h-4"></i>
+                    </button>
+                </li>
+            `).join("");
+
+            lucide.createIcons();
+        }
+
+        function addCategory(event, type) {
+            event.preventDefault();
+            const input = document.getElementById(type === 'community' ? 'newCommunityCatInput' : 'newBusinessCatInput');
+            const val = input.value.trim();
+            if (!val) return;
+
+            const targetArr = type === 'community' ? communityCategories : businessCategories;
+            if (targetArr.includes(val)) {
+                showToast("קטגוריה זו כבר קיימת במערכת.");
+                return;
+            }
+
+            targetArr.push(val);
+            input.value = "";
+            refreshDashboardData();
+            renderCategoryButtons();
+            updateFormCategories();
+            showToast(`הקטגוריה "${val}" נוספה בהצלחה!`);
+        }
+
+        function askDeleteCategory(type, catName) {
+            document.getElementById("confirmDeleteTitle").textContent = `למחוק את הקטגוריה "${catName}"?`;
+            document.getElementById("confirmDeleteText").textContent = "הקטגוריה תוסר מסרגל הסינון ומטופס הפרסום.";
+            const actionBtn = document.getElementById("confirmDeleteActionBtn");
+            actionBtn.onclick = () => {
+                if (type === 'community') {
+                    communityCategories = communityCategories.filter(c => c !== catName);
+                } else {
+                    businessCategories = businessCategories.filter(c => c !== catName);
+                }
+                selectedCategories.delete(catName);
+                closeConfirmDelete();
+                refreshDashboardData();
+                renderCategoryButtons();
+                updateFormCategories();
+                filterListings();
+                showToast("הקטגוריה הוסרה מהאתר.");
+            };
+            document.getElementById("confirmDeleteModal").classList.remove("hidden");
+            lucide.createIcons();
+        }
+
+        function updateAdminCredentials(event) {
+            event.preventDefault();
+            const newUser = document.getElementById("settingsAdminUser").value.trim();
+            const newPass = document.getElementById("settingsAdminPass").value.trim();
+            if (!newUser || !newPass) return;
+
+            adminCredentials.username = newUser;
+            adminCredentials.password = newPass;
+            showToast("פרטי האדמין והסיסמה עודכנו בהצלחה!");
+        }
+
+        // ============================================================
+        // לוגיקת אירוע גראז' סייל / הפנינג: הזמנה, הרשמה אנונימית ואקסל
+        // ============================================================
+
+        function syncEventPromoUI() {
+            document.getElementById("promoEventTitle").textContent = eventDetails.title;
+            document.getElementById("promoEventDesc").textContent = eventDetails.description;
+            document.getElementById("promoEventLocation").textContent = eventDetails.location;
+            document.getElementById("promoEventDate").textContent = eventDetails.date;
+            document.getElementById("promoEventTime").textContent = eventDetails.time;
+
+            const badge = document.getElementById("publicStallsCountBadge");
+            if (badge) badge.textContent = `${eventStalls.length} דוכנים`;
+
+            const adminBadge = document.getElementById("adminEventStallsBadge");
+            if (adminBadge) adminBadge.textContent = eventStalls.length;
+
+            const listContainer = document.getElementById("publicStallsListContainer");
+            if (listContainer) {
+                if (eventStalls.length === 0) {
+                    listContainer.innerHTML = `<span class="text-xs text-slate-500">עדיין לא נרשמו דוכנים – היו הראשונים לשריין מקום!</span>`;
+                } else {
+                    listContainer.innerHTML = eventStalls.map(stall => `
+                        <span class="bg-white border border-violet-200 text-slate-800 text-xs font-semibold px-3 py-1 rounded-full shadow-2xs inline-flex items-center gap-1.5">
+                            <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+                            <span>${escapeHTML(stall.content)}</span>
+                        </span>
+                    `).join("");
+                }
+            }
+        }
+
+        function openEventModal() {
+            syncEventPromoUI();
+            hideEventRegisterForm();
+            const modal = document.getElementById("eventPromoModal");
+            const card = document.getElementById("eventPromoCard");
+            modal.classList.remove("hidden");
+            if (card) {
+                card.classList.remove("ad-popup-animate");
+                void card.offsetWidth;
+                card.classList.add("ad-popup-animate");
+            }
+            lucide.createIcons();
+        }
+
+        function handleEventBackdropClick(event) {
+            if (event.target && event.target.id === "eventPromoModal") {
+                closeEventModal();
+            }
+        }
+
+        function closeEventModal() {
+            document.getElementById("eventPromoModal").classList.add("hidden");
+        }
+
+        function showEventRegisterForm() {
+            document.getElementById("eventRegisterTriggerBox").classList.add("hidden");
+            document.getElementById("eventStallRegisterForm").classList.remove("hidden");
+            lucide.createIcons();
+        }
+
+        function hideEventRegisterForm() {
+            document.getElementById("eventRegisterTriggerBox").classList.remove("hidden");
+            document.getElementById("eventStallRegisterForm").classList.add("hidden");
+        }
+
+        function handleStallImageUpload(event) {
+            const files = Array.from(event.target.files || []);
+            if (files.length === 0) return;
+
+            const remaining = 4 - stallImagesBuffer.length;
+            if (remaining <= 0) {
+                showToast("ניתן להעלות מקסימום 4 תמונות לדוכן.");
+                event.target.value = "";
+                return;
+            }
+
+            files.slice(0, remaining).forEach(file => {
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    if (stallImagesBuffer.length < 4) {
+                        stallImagesBuffer.push(e.target.result);
+                        renderStallImagePreviews();
+                    }
+                };
+                reader.readAsDataURL(file);
+            });
+            event.target.value = "";
+        }
+
+        function removeStallImage(index) {
+            stallImagesBuffer.splice(index, 1);
+            renderStallImagePreviews();
+        }
+
+        function renderStallImagePreviews() {
+            const grid = document.getElementById("stallImagePreviewGrid");
+            const label = document.getElementById("stallImageCountLabel");
+            label.textContent = `${stallImagesBuffer.length}/4`;
+
+            grid.innerHTML = stallImagesBuffer.map((src, idx) => `
+                <div class="relative rounded-lg overflow-hidden border border-amber-200 aspect-square bg-white">
+                    <img src="${src}" alt="תמונת דוכן" class="w-full h-full object-cover">
+                    <button type="button" onclick="removeStallImage(${idx})" class="absolute top-1 left-1 bg-slate-900/75 hover:bg-rose-600 text-white rounded-full p-0.5">
+                        <i data-lucide="x" class="w-3 h-3"></i>
+                    </button>
+                </div>
+            `).join("");
+            lucide.createIcons();
+        }
+
+        function handleEventStallSubmit(event) {
+            event.preventDefault();
+
+            const newStall = {
+                id: Date.now(),
+                ownerName: document.getElementById("stallOwnerName").value.trim(),
+                phone: document.getElementById("stallOwnerPhone").value.trim(),
+                category: document.getElementById("stallCategory").value,
+                content: document.getElementById("stallContent").value.trim(),
+                notes: document.getElementById("stallNotes").value.trim(),
+                images: [...stallImagesBuffer]
+            };
+
+            eventStalls.push(newStall);
+            document.getElementById("eventStallRegisterForm").reset();
+            stallImagesBuffer = [];
+            renderStallImagePreviews();
+            hideEventRegisterForm();
+            syncEventPromoUI();
+            if (isAdminLoggedIn) renderAdminEventPanel();
+
+            showToast("הדוכן שלכם נרשם בהצלחה לאירוע! נתראה במגרש ביאליק 🎉");
+        }
+
+        function renderAdminEventPanel() {
+            document.getElementById("adminEventTitle").value = eventDetails.title;
+            document.getElementById("adminEventDate").value = eventDetails.date;
+            document.getElementById("adminEventTime").value = eventDetails.time;
+            document.getElementById("adminEventLocation").value = eventDetails.location;
+            document.getElementById("adminEventDesc").value = eventDetails.description;
+            document.getElementById("adminEventAutoPopup").checked = eventDetails.autoPopup;
+
+            const tbody = document.getElementById("adminEventStallsTableBody");
+            if (eventStalls.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="8" class="py-8 text-center text-slate-400">עדיין לא נרשמו דוכנים לאירוע</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = eventStalls.map((stall, index) => {
+                const imgsHTML = (stall.images && stall.images.length > 0)
+                    ? `<div class="flex gap-1">${stall.images.map(src => `<a href="${src}" target="_blank" title="הגדל תמונה"><img src="${src}" class="w-9 h-9 rounded-lg object-cover border border-slate-200"></a>`).join("")}</div>`
+                    : `<span class="text-xs text-slate-400">ללא תמונות</span>`;
+
+                return `
+                    <tr class="hover:bg-amber-50/30 transition-colors">
+                        <td class="py-3 px-4 font-bold text-slate-500">${index + 1}</td>
+                        <td class="py-3 px-4 font-bold text-slate-900">${escapeHTML(stall.ownerName)}</td>
+                        <td class="py-3 px-4 font-mono text-xs text-slate-700" dir="ltr">${escapeHTML(stall.phone)}</td>
+                        <td class="py-3 px-4 text-xs font-semibold text-violet-700">${escapeHTML(stall.category)}</td>
+                        <td class="py-3 px-4 font-bold text-slate-800">${escapeHTML(stall.content)}</td>
+                        <td class="py-3 px-4 text-xs text-slate-600">${escapeHTML(stall.notes || "-")}</td>
+                        <td class="py-3 px-4">${imgsHTML}</td>
+                        <td class="py-3 px-4 text-center">
+                            <button type="button" onclick="askDeleteEventStall(${stall.id}, '${escapeHTML(stall.ownerName)}')" class="p-1.5 rounded-lg bg-slate-100 hover:bg-rose-100 text-slate-600 hover:text-rose-600 transition-colors" title="הסר דוכן">
+                                <i data-lucide="trash-2" class="w-4 h-4"></i>
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            }).join("");
+
+            lucide.createIcons();
+        }
+
+        function saveEventSettings(event) {
+            event.preventDefault();
+            eventDetails.title = document.getElementById("adminEventTitle").value.trim();
+            eventDetails.date = document.getElementById("adminEventDate").value.trim();
+            eventDetails.time = document.getElementById("adminEventTime").value.trim();
+            eventDetails.location = document.getElementById("adminEventLocation").value.trim();
+            eventDetails.description = document.getElementById("adminEventDesc").value.trim();
+            eventDetails.autoPopup = document.getElementById("adminEventAutoPopup").checked;
+
+            syncEventPromoUI();
+            showToast("פרטי ההזמנה לאירוע (יום, שעה ותוכן) עודכנו בהצלחה!");
+        }
+
+        function askDeleteEventStall(id, ownerName) {
+            document.getElementById("confirmDeleteTitle").textContent = `להסיר את הדוכן של "${ownerName}"?`;
+            document.getElementById("confirmDeleteText").textContent = "הדוכן יוסר מרשימת הנרשמים לאירוע.";
+            const actionBtn = document.getElementById("confirmDeleteActionBtn");
+            actionBtn.onclick = () => {
+                eventStalls = eventStalls.filter(s => s.id !== id);
+                closeConfirmDelete();
+                syncEventPromoUI();
+                renderAdminEventPanel();
+                showToast("הדוכן הוסר מהרשימה.");
+            };
+            document.getElementById("confirmDeleteModal").classList.remove("hidden");
+            lucide.createIcons();
+        }
+
+        function exportEventStallsToExcel() {
+            if (eventStalls.length === 0) {
+                showToast("אין עדיין דוכנים רשומים לייצוא.");
+                return;
+            }
+
+            const headers = ["מספר דוכן", "שם המשפחה / המפעיל", "טלפון ליצירת קשר", "קטגוריה", "מהות הדוכן", "הערות למארגנים", "כמות תמונות שצורפו"];
+            const rows = eventStalls.map((stall, idx) => [
+                idx + 1,
+                `"${(stall.ownerName || "").replace(/"/g, '""')}"`,
+                `"${(stall.phone || "").replace(/"/g, '""')}"`,
+                `"${(stall.category || "").replace(/"/g, '""')}"`,
+                `"${(stall.content || "").replace(/"/g, '""')}"`,
+                `"${(stall.notes || "").replace(/"/g, '""')}"`,
+                (stall.images ? stall.images.length : 0)
+            ]);
+
+            const csvContent = "\uFEFF" + [headers.join(","), ...rows.map(r => r.join(","))].join("\n");
+            const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+            const url = URL.createObjectURL(blob);
+
+            const link = document.createElement("a");
+            link.href = url;
+            link.setAttribute("download", "דוכנים_הפנינג_אקליפטוס_ביאליק.csv");
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+
+            showToast("קובץ האקסל עם כל פרטי הנרשמים ירד למכשירך!");
+        }
+    </script>
+</body>
+</html>
